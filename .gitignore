@@ -1,8 +1,6 @@
 .DS_Store
 .impeccable/config.local.json
 .impeccable/review/
-work/*
-!work/index.html
 outputs/
 dist/
 .env

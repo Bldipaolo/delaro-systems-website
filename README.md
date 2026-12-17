@@ -17,8 +17,7 @@ Then open `http://localhost:4173`.
 - `/` — homepage
 - `/approach` — four stages of an engagement with scroll-linked navigation
 - `/capabilities` — six capabilities with keyboard navigation and shareable links
-- `/work` — interactive dispatch, invoice, and request routing examples
-- `/company` — operating philosophy
+- `/company` — why Delaro started, human oversight and responsible AI at work
 - `/contact` — operational inquiry form
 
 ## Checks
@@ -52,18 +51,19 @@ The in-function throttle is defense in depth; serverless instances do not share 
 - Navigation, the mobile menu, active-section state, reduced motion, reduced transparency, and increased contrast preferences are supported.
 - Client login links to the existing Delaro portal. The public site has no access to client data.
 - No privacy or terms routes are published because approved legal content was not supplied.
-- Work uses sample data and local browser logic only. The three examples never initiate transactions, issue approvals, or send customer details.
 
 ## Public guides
 
-The four information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. The expanded ribbon moves at rest until paused or collapsed. Check the pause button with Space and Enter, and verify that reduced motion opens with a static compact ribbon. On Approach, scroll through each question, example and takeaway. Check that they reveal once, remain visible on the way back, and are readable without JavaScript or with reduced motion enabled. Capabilities, Work, and Company use `assets/guide.js`. The homepage has its own animation.
+The three information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. The expanded ribbon moves at rest until paused or collapsed. Check the pause button with Space and Enter, and verify that reduced motion opens with a static compact ribbon. On Approach, scroll through each question, example and takeaway. Check that they reveal once, remain visible on the way back, and are readable without JavaScript or with reduced motion enabled. Capabilities uses `assets/guide.js`. The homepage has its own animation.
 
 On Capabilities, `assets/capabilities.js` draws a small animated example for the active tab. Hover the selected label or canvas, use the arrow keys or press the illustration on touch screens. Move across the reporting chart to inspect the illustrative series. No client records or measured values are used. Test pause and resume, tab changes, scrolling the study out of view and reduced motion.
 
-Capabilities and Work use link fragments so a visitor can share a specific topic or example. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics. Try an exception in each of the three exercises, then reset the sample.
+Capabilities uses link fragments so visitors can share a specific topic. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics.
+
+The Company page draws an original fingerprint from mathematical curves in `assets/company.js`. It uses no biometric data. Check that the print forms on entry, unfolds on scroll, pauses when offscreen and stays still with reduced motion. The link from AI and decision support opens the late-order example directly.
 
 ## Homepage motion
 
 A four-pose WebGL mesh in `assets/horizon.js` follows the native scroll position. The bottom navigation links to each chapter. Use Pause to freeze the artwork. Reduced motion, Save-Data, and missing WebGL use local WebP stills. Inter and Manrope are served locally with licenses in `assets/fonts/`.
 
-For a browser check, scroll through all four shapes, pause and resume, try keyboard navigation and the mobile menu, and verify reduced motion. In Work, try 84 cartons locally, 165 regionally, and an unknown zone. The three results should be a four-pallet plan, a 45-carton shortage, and a request for zone confirmation.
+For a browser check, scroll through all four shapes, pause and resume, try keyboard navigation and the mobile menu, and verify reduced motion.

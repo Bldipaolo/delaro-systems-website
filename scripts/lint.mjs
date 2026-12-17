@@ -2,7 +2,7 @@ import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const routes = ['index.html', 'approach/index.html', 'capabilities/index.html', 'work/index.html', 'company/index.html', 'contact/index.html'];
+const routes = ['index.html', 'approach/index.html', 'capabilities/index.html', 'company/index.html', 'contact/index.html'];
 const failures = [];
 const titles = new Map();
 const descriptions = new Map();
@@ -16,10 +16,16 @@ const recordUnique = (collection, value, route, label) => {
 const verifyLocalReference = async (value, pageUrl, route) => {
   if (!value || /^(?:https?:|mailto:|tel:|data:|#)/.test(value) || value.startsWith('/api/')) return;
   const target = value.startsWith('/') ? new URL(value.slice(1), root) : new URL(value, pageUrl);
+  const fragment = target.hash.slice(1);
   target.hash = '';
   target.search = '';
   try {
     await access(fileURLToPath(target));
+    if (fragment) {
+      const page = target.pathname.endsWith('.html') ? target : new URL(target.href.replace(/\/?$/, '/index.html'));
+      const html = await readFile(page, 'utf8');
+      if (!html.includes(`id="${fragment}"`)) failures.push(`${route}: broken destination ${value}`);
+    }
   } catch {
     failures.push(`${route}: missing local reference ${value}`);
   }

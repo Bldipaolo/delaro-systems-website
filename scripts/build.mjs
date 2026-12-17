@@ -12,7 +12,4 @@ for (const entry of entries) {
   await cp(join(root, entry), join(dist, entry), { recursive: true });
 }
 
-await mkdir(join(dist, 'work'), { recursive: true });
-await cp(join(root, 'work', 'index.html'), join(dist, 'work', 'index.html'));
-
-console.log(`Built ${entries.length + 1} source entries into dist/.`);
+console.log(`Built ${entries.length} source entries into dist/.`);

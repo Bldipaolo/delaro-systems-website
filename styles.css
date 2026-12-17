@@ -693,19 +693,8 @@ textarea {
 [aria-invalid='true'] {
   border-color: #ff9587;
 }
-output,
 .is-success {
   color: var(--mist);
-}
-output {
-  display: block;
-  margin-top: 24px;
-  padding-top: 22px;
-  border-top: 1px solid var(--rule);
-  min-height: 5.2em;
-}
-output.hold {
-  color: #ffcf8e;
 }
 footer {
   position: relative;
@@ -1065,19 +1054,17 @@ footer {
   .pause {
     display: none;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
-}
-@view-transition {
-  navigation: auto;
-}
-::view-transition-old(root) {
-  animation: leave 0.18s ease both;
-}
-::view-transition-new(root) {
-  animation: enter 0.26s ease-out both;
+  ::view-transition-old(root) {
+    animation: leave 0.18s ease both;
+  }
+  ::view-transition-new(root) {
+    animation: enter 0.26s ease-out both;
+  }
 }
 @keyframes leave {
   to {

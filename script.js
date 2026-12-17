@@ -162,11 +162,8 @@ function chapterMotion() {
 }
 if (story) chapterMotion();
 
-const picture = document.querySelector('picture img');
 function updatePage() {
   header.classList.toggle('scrolled', scrollY > 16);
-  if (picture && !reduceMotion.matches)
-    picture.style.transform = 'translateY(' + clamp(scrollY / innerHeight) * 6 + '%) scale(1.15)';
 }
 updatePage();
 addEventListener('scroll', updatePage, { passive: true });
@@ -189,45 +186,6 @@ if ('IntersectionObserver' in window) {
     { threshold: 0.08 },
   );
   document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
-}
-const demo = document.querySelector('#dispatch');
-if (demo) {
-  const result = demo.querySelector('output');
-  demo.addEventListener('input', () => {
-    result.className = '';
-    result.value = 'Check the revised order.';
-  });
-  demo.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const cartons = demo.elements.quantity.valueAsNumber;
-    const zone = demo.elements.zone.value;
-    const pallets = Math.ceil(cartons / 24);
-    result.classList.toggle('hold', cartons > 120 || zone === 'Unknown');
-    result.value =
-      cartons > 120
-        ? 'On hold. Stock is short by ' +
-          (cartons - 120) +
-          ' carton' +
-          (cartons === 121 ? '' : 's') +
-          '. Ask inventory control to review the order.'
-        : zone === 'Unknown'
-          ? 'On hold. Confirm the delivery zone before assigning a dock.'
-          : 'Ready for review. Plan ' +
-            pallets +
-            ' pallet' +
-            (pallets === 1 ? '' : 's') +
-            ' at dock ' +
-            (zone === 'Local' ? 'A' : 'B') +
-            '. A planner must confirm the booking.';
-    if (!reduceMotion.matches)
-      result.animate(
-        [
-          { opacity: 0.25, transform: 'translateY(6px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 240, easing: 'ease-out' },
-      );
-  });
 }
 if (contactForm) {
   const startedAt = contactForm.querySelector('[data-started-at]');
