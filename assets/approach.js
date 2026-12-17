@@ -4,6 +4,7 @@
   const guide = document.querySelector('.guide');
   const rail = guide.querySelector('.rail');
   const flow = rail.querySelector('.flow');
+  const toggle = flow.querySelector('.motion-toggle');
   const canvas = flow.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const links = [...rail.querySelectorAll('a')];
@@ -17,13 +18,15 @@
     return excess <= 0 ? n : Math.sign(n) * (0.66 + excess / (1 + excess * 3.8));
   };
   const tau = Math.PI * 2;
-  let width, height, pitch, first, travel, pin, anchors;
+  let width, height, pitch, first, travel, pin, anchors, end;
   let scheduled = false,
     active = -1,
     over = -1,
     focus = 0,
     emphasis = 0,
-    started,
+    elapsed = 0,
+    paused = false,
+    lastLift = -1,
     previous = 0;
   const strands = [];
 
@@ -42,6 +45,7 @@
     const top = parseFloat(getComputedStyle(rail).top);
     pin = guide.getBoundingClientRect().top + scrollY - top;
     anchors = sections.map((section) => section.getBoundingClientRect().top + scrollY - top - dock);
+    end = anchors.at(-1) + sections.at(-1).offsetHeight;
     const center = (link) => {
       const box = link.getBoundingClientRect();
       return box.left + box.width / 2;
@@ -66,7 +70,7 @@
     schedule();
   }
 
-  function trace(progress, fold, phase, highlight, pass) {
+  function trace(progress, fold, phase, highlight, pass, spread) {
     const head = first + progress * pitch;
     const y = height / 2;
     const span = (height - fold * travel) * 0.45;
@@ -92,7 +96,7 @@
       const range = Math.abs(u - highlight);
       const shine = Math.exp(-range * range * 18);
       const tracked = clamp((progress - u) * 5 + 0.25);
-      const sweep = Math.exp(-((u - pass) ** 2) * 8);
+      const sweep = spread * Math.exp(-((u - pass) ** 2) * 8);
       const lit = clamp(0.34 + tracked * 0.31 + shine * 0.5 + 0.44 * sweep + 0.14 * Math.sin(4 * u + phase));
       field.addColorStop(
         x / 64,
@@ -146,14 +150,21 @@
   function paint(now) {
     scheduled = false;
     if (!width || document.hidden) return;
-    started ??= now;
     const scroll = scrollY;
     const delta = Math.min(48, now - previous);
     previous = now;
     const fold = travel > 0 ? clamp((scroll - pin) / travel) : 1;
     // Linear contraction keeps the baseline of the labels attached to the
     // first stage and avoids repositioning the articles on scroll.
-    rail.style.setProperty('--lift', fold * travel + 'px');
+    const lift = fold * travel;
+    if (lift !== lastLift) {
+      lastLift = lift;
+      rail.style.setProperty('--lift', lift + 'px');
+    }
+    const still = reduced.matches;
+    const expanded = !still && fold < 1;
+    const hideToggle = !expanded;
+    if (toggle.hidden !== hideToggle) toggle.hidden = hideToggle;
     let progress = 0;
     for (let i = 1; i < anchors.length; i++) {
       progress += clamp((scroll - anchors[i - 1]) / (anchors[i] - anchors[i - 1]));
@@ -166,20 +177,30 @@
         else link.removeAttribute('aria-current');
       });
     }
-    if (!ctx || scroll > anchors.at(-1) + sections.at(-1).offsetHeight) return;
-    const intro = reduced.matches ? 1 : clamp((now - started) / 4100);
-    const target = over >= 0 && !reduced.matches ? 1 : 0;
+    if (!ctx || scroll > end) return;
+    // Only the expanded artwork owns a clock. Pinning the ribbon returns
+    // control to scroll position, independent of time spent on the page.
+    const playing = expanded && !paused && pin - scroll < innerHeight;
+    if (playing) elapsed += delta;
+    const intro = clamp(elapsed / 4100);
+    const target = over >= 0 && !still ? 1 : 0;
     const ease = 1 - Math.exp(-delta / 94);
     if (target) focus += (over - focus) * ease;
     emphasis += (target - emphasis) * ease;
-    const still = reduced.matches;
     const position = still ? active : progress;
+    // Let the filaments flex between fixed link centers. Two slow waves
+    // keep the folds moving after the initial light sweep has passed.
+    const seconds = elapsed / 1000;
+    const idle = 0.88 * Math.sin(seconds * 0.54) + 0.36 * Math.sin(seconds * 0.93);
     const phase = still
       ? 0
-      : 1.5 * (1 - (1 - intro) ** 3) + clamp(scroll / Math.max(pin, 1)) * 0.86 + fold * 1.4;
+      : 1.5 +
+        (idle - 1.5 * (1 - intro) ** 3) * (1 - fold) +
+        clamp(scroll / Math.max(pin, 1)) * 0.86 +
+        fold * 1.4;
     const highlight = position + emphasis * (focus - position);
-    trace(position, fold, phase, highlight, 5.4 * intro - 1.2);
-    if (intro < 1 || Math.abs(target - emphasis) > 0.002 || (target && Math.abs(focus - over) > 0.002))
+    trace(position, fold, phase, highlight, 5.4 * intro - 1.2, 1 - fold);
+    if (playing || Math.abs(target - emphasis) > 0.002 || (target && Math.abs(focus - over) > 0.002))
       schedule();
   }
   function schedule() {
@@ -206,6 +227,12 @@
     link.addEventListener('blur', leave);
   });
   if (!ctx) return;
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.classList.toggle('paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play ribbon animation' : 'Pause ribbon animation');
+    schedule();
+  });
   rail.classList.add('ready');
   measure();
   addEventListener('scroll', schedule, { passive: true });
