@@ -60,7 +60,7 @@ On Capabilities, `assets/capabilities.js` draws a small animated example for the
 
 Capabilities uses link fragments so visitors can share a specific topic. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics.
 
-The Company page draws an original fingerprint from mathematical curves in `assets/company.js`. It uses no biometric data. Check that the print forms on entry, unfolds on scroll, pauses when offscreen and stays still with reduced motion. The link from AI and decision support opens the late-order example directly.
+The Company page draws an original fingerprint from mathematical curves in `assets/company.js`. It uses no biometric data. Check that the ridges draw in on entry, recede on scroll, pause offscreen and stay still with reduced motion. Each section reveals once. The late-order example runs horizontally on desktop and vertically on smaller screens. The link from AI and decision support opens the late-order example directly.
 
 ## Homepage motion
 
