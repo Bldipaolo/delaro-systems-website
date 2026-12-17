@@ -15,7 +15,7 @@ Then open `http://localhost:4173`.
 ## Routes
 
 - `/` — homepage
-- `/approach` — four stages of an engagement with a running dispatch example
+- `/approach` — four stages of an engagement with scroll-linked navigation
 - `/capabilities` — six capabilities with keyboard navigation and shareable links
 - `/work` — interactive dispatch, invoice, and request routing examples
 - `/company` — operating philosophy
@@ -56,7 +56,7 @@ The in-function throttle is defense in depth; serverless instances do not share 
 
 ## Public guides
 
-Only Approach, Capabilities, Work, and Company load `assets/guide.css` and `assets/guide.js`. The homepage has its own animation. Capabilities and Work use link fragments so a visitor can share a specific topic or example. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics. Try an exception in each of the three exercises, then reset the sample.
+The four information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. Capabilities, Work, and Company use `assets/guide.js`. The homepage has its own animation. Capabilities and Work use link fragments so a visitor can share a specific topic or example. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics. Try an exception in each of the three exercises, then reset the sample.
 
 ## Homepage motion
 

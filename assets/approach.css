@@ -1,0 +1,307 @@
+.approach {
+  --graph: clamp(178px, min(18vw, 28svh), 340px);
+  --labels: 60px;
+  --track: 58px;
+  --dock: calc(var(--track) + var(--labels));
+  --travel: calc(var(--graph) - var(--track));
+  background: linear-gradient(180deg, #0a121b, #0b151f 240px, #0b151f 760px, #0e1c26 80%, #0b151e);
+}
+.approach .split-title {
+  border: 0;
+  padding-bottom: clamp(22px, 2.6vw, 52px);
+}
+.rail {
+  position: sticky;
+  top: var(--nav);
+  z-index: 2;
+  clip-path: inset(0 0 calc(-1 * var(--travel)) 0);
+  height: var(--dock);
+  --lift: 0px;
+  pointer-events: none;
+}
+.flow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--graph) + var(--labels));
+  transform: translateY(calc(-1 * var(--lift)));
+  overflow: hidden;
+  background: radial-gradient(ellipse 75% 50% at 50% 50%, #12353b80, transparent), #0b151f;
+  border-bottom: 1px solid var(--rule);
+}
+.flow canvas {
+  width: 100%;
+  height: var(--graph);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(calc(var(--lift) / 2));
+  mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+}
+.stations {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc((var(--graph) - var(--lift)) / 2 + var(--labels) + 22px);
+  pointer-events: auto;
+}
+.stations a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--dim);
+  padding-bottom: 24px;
+  position: relative;
+}
+.port {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  flex-shrink: 0;
+}
+.port:before,
+.port:after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  transition:
+    transform 0.28s var(--out),
+    background-color 0.24s,
+    border-color 0.24s;
+}
+.port:before {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #529796;
+  background: #0c1c25;
+}
+.port:after {
+  width: 7px;
+  height: 7px;
+  background: #90c7c6;
+}
+.station {
+  font:
+    500 clamp(16px, 1.23vw, 22px)/1.3 Manrope,
+    sans-serif;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  letter-spacing: -0.01em;
+  transition: color 0.22s;
+}
+.station small {
+  font:
+    450 12px Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.stations [aria-current],
+.chapter-name {
+  color: var(--sea);
+}
+.stations [aria-current] .port:before {
+  border-color: var(--sea);
+  transform: scale(1.32);
+  background: #103437;
+}
+.stations [aria-current] .port:after {
+  transform: scale(1.44);
+  background: #a5fff1;
+}
+.stations a:focus-visible {
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+@media (hover: hover) {
+  .stations a:hover .port:before {
+    border-color: var(--mist);
+    transform: scale(1.42);
+  }
+  .stations a:hover {
+    color: var(--ink);
+  }
+}
+/* Reserve the expanded height in flow. Only the artwork travels, so jumps
+   and scrollbar position stay independent of the size of the sticky header. */
+.steps {
+  padding-top: var(--travel);
+}
+.steps article {
+  scroll-margin-top: calc(var(--nav) + var(--dock));
+  display: grid;
+  grid-template-columns: 53fr 39fr;
+  align-items: start;
+  gap: 8%;
+  padding-block: var(--port);
+}
+.steps article + article {
+  box-shadow: 0 -1px var(--rule);
+}
+.chapter-name {
+  display: block;
+  margin-bottom: 18px;
+}
+.steps h2 {
+  margin-bottom: 20px;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.steps p {
+  max-width: 58ch;
+}
+.steps dl {
+  margin-top: 2px;
+}
+.steps dl div + div {
+  border-top: var(--divide);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.steps dd {
+  font-size: clamp(15px, 1.11vw, 19px);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.rail:not(.ready) .flow {
+  height: var(--dock);
+  overflow: hidden;
+}
+.rail:not(.ready) .stations {
+  height: calc(var(--track) / 2 + var(--labels) + 22px);
+}
+.rail:not(.ready) + .steps {
+  padding-top: 0;
+}
+.rail:not(.ready) .flow:before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--track) / 2) 14% auto;
+  height: 1px;
+  background: var(--rule);
+}
+@media (max-width: 900px) {
+  .approach {
+    --graph: clamp(116px, 23vw, 184px);
+    --track: 48px;
+    --labels: 48px;
+  }
+  .approach .split-title {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+  .stations a {
+    padding-bottom: 18px;
+  }
+  .station {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .station small {
+    font-size: 11px;
+  }
+  .steps article {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .steps h2,
+  .steps p {
+    max-width: unset;
+  }
+  .steps dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    border-top: var(--divide);
+    padding-top: 22px;
+  }
+  .steps dl div + div {
+    border: none;
+    padding-top: 0;
+    margin: 0;
+  }
+}
+@media (max-width: 620px) {
+  .approach {
+    --track: 44px;
+    --labels: 42px;
+  }
+  .approach .split-title {
+    padding-bottom: 14px;
+  }
+  .station {
+    font-size: 14px;
+  }
+  .station small {
+    display: none;
+  }
+  .stations a {
+    padding-bottom: 15px;
+  }
+  .stations {
+    width: calc(100% - 28px);
+  }
+  .port:before {
+    width: 17px;
+    height: 17px;
+  }
+  .port:after {
+    width: 6px;
+    height: 6px;
+  }
+  .steps article {
+    padding-block: 36px;
+    gap: 20px;
+  }
+  .steps dl {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 20px;
+  }
+  .steps dd {
+    margin-top: 4px;
+  }
+  .steps h2 {
+    margin-bottom: 12px;
+  }
+  .chapter-name {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 355px) {
+  .station {
+    font-size: 12px;
+  }
+}
+@media (max-height: 570px) {
+  .approach {
+    --track: 38px;
+    --labels: 34px;
+  }
+  .stations a {
+    padding-bottom: 10px;
+  }
+  .station {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approach {
+    --graph: var(--track);
+  }
+}
+@media print {
+  .steps {
+    padding: 0;
+  }
+  .steps article {
+    break-inside: avoid;
+    display: block;
+  }
+}

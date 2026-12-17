@@ -1,32 +1,5 @@
 /* The public guides use native links until their interactive controls are ready. */
 (() => {
-  const rail = document.querySelector('.rail');
-  if (rail) {
-    const stages = [...document.querySelectorAll('.steps article')];
-    let pending = false,
-      current;
-    function update() {
-      pending = false;
-      const readingLine = Math.max(innerHeight * 0.36, 185);
-      const active = stages.filter((el) => el.getBoundingClientRect().top <= readingLine).pop() || stages[0];
-      if (active === current) return;
-      current = active;
-      for (const link of document.querySelectorAll('.rail a,.river a')) {
-        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'step');
-        else link.removeAttribute('aria-current');
-      }
-    }
-    function schedule() {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(update);
-      }
-    }
-    update();
-    addEventListener('scroll', schedule, { passive: true });
-    addEventListener('resize', schedule);
-  }
-
   // Six small studies of the same surface, cut into separate glass sections.
   function renderShape(container) {
     const index = Number(container.dataset.shape);
