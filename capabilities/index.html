@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Delaro’s process design, integrations, automation, decision support, internal tools, and measurement services.">
+  <meta name="description" content="Explore process redesign, systems integration, automation, AI support, internal applications, and measurement with practical examples.">
   <meta name="theme-color" content="#0b131b">
   <meta property="og:title" content="Capabilities — Delaro Systems">
-  <meta property="og:description" content="Explore Delaro’s process design, integrations, automation, decision support, internal tools, and measurement services.">
+  <meta property="og:description" content="Explore process redesign, systems integration, automation, AI support, internal applications, and measurement with practical examples.">
   <meta property="og:type" content="website">
   <title>Capabilities — Delaro Systems</title>
   <link rel="icon" href="/assets/brand/delaro-mark.png">
@@ -14,6 +14,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="/assets/guide.css">
+  <script src="/assets/guide.js" defer></script>
 </head>
 <body class="capabilities" id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,11 +38,490 @@
  </div>
 </header>
 <main id="main">
-<section class="intro wrap"><div><h1>What we <em>build.</em></h1><p>The problem determines the tools. We work with the systems your team already relies on and add technology where it earns its place.</p></div><picture><source media="(max-width: 680px)" srcset="/assets/media/approved/hero-architecture-mobile.jpg"><img src="/assets/media/approved/hero-architecture-desktop.jpg" alt="Architectural detail in light and shadow" width="1600" height="1000"></picture></section><section class="wrap catalog"><details class="reveal" open><summary><span>Process redesign</span><i aria-hidden="true"></i></summary><div><h2>Make it clear who owns the next decision.</h2><p>We simplify intake, approvals, and handoffs. If two teams review the same information, we work out which review protects the business and which one can go.</p><small>Approval rules, exception routing, and operating procedures</small></div></details><details class="reveal" ><summary><span>Systems integration</span><i aria-hidden="true"></i></summary><div><h2>Keep information consistent across the tools your team uses.</h2><p>We connect systems around a clear source of truth. A confirmed order can move from your sales system to fulfillment with checks for missing fields, duplicates, and failed transfers.</p><small>API connections, reconciliation, and data validation</small></div></details><details class="reveal" ><summary><span>Workflow automation</span><i aria-hidden="true"></i></summary><div><h2>Move predictable tasks forward and make exceptions visible.</h2><p>We automate repeatable steps such as matching records or preparing dispatch instructions. Failed checks stop the process and give a named owner the context to resolve the problem.</p><small>Workflow design, failure monitoring, and recovery procedures</small></div></details><details class="reveal" ><summary><span>AI and decision support</span><i aria-hidden="true"></i></summary><div><h2>Help people make a judgment with the right context.</h2><p>We can classify incoming requests, retrieve supporting material, or prepare a draft. We define what requires a person, test ambiguous cases, and keep consequential decisions with your team.</p><small>Triage, document extraction, and review tools</small></div></details><details class="reveal" ><summary><span>Internal applications</span><i aria-hidden="true"></i></summary><div><h2>Give teams a single place to handle work that spans multiple systems.</h2><p>We build role-specific tools for the work between systems. An operations lead can review an exception, see its source records, and assign the next action without chasing a spreadsheet.</p><small>Internal portals, work queues, and approval screens</small></div></details><details class="reveal" ><summary><span>Measurement and reporting</span><i aria-hidden="true"></i></summary><div><h2>Connect operational changes to evidence.</h2><p>We define measures, connect their sources, and compare outcomes with an agreed baseline. A client workspace keeps workflow activity, pending reviews, and verified results distinct.</p><small>Operational dashboards, evidence records, and value models</small></div></details></section>
-</main>
+      <div class="wrap">
+        <section class="split-title">
+          <h1>Our <em>capabilities.</em></h1>
+          <p class="lead">
+            A clearer handoff might solve the problem. When the work needs software, we design it around the
+            people already doing the job.
+          </p>
+        </section>
+        <section class="explorer" aria-label="Capability guide" data-selector>
+          <div class="choices" aria-label="Capabilities">
+            <a href="#process"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M2 6h10l5 6h5M2 18h10l5-6 M19 9l3 3-3 3" /></svg
+              >Process redesign<svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a href="#integration"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M3 9l9-5 9 5-9 5z M3 13l9 5 9-5 M3 17l9 5 9-5" /></svg
+              >Systems integration<svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a href="#automation"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M4 5h6v6H4zM14 14h6v6h-6zM10 8h7v6M14 17H7v-3" /></svg
+              >Workflow automation<svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a href="#judgment"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M12 2l9 10-9 10L3 12z M8.5 12l2.5 2.5 4.7-5" /></svg
+              >AI and decision support<svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a href="#tools"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M3 4h18v16H3z M3 9h18 M9 9v11" /></svg
+              >Internal applications<svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a href="#reporting"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M3 3v17h18 M7 15l4-5 4 2 6-8" /></svg
+              >Measurement and reporting<svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="panels">
+            <article id="process">
+              <div class="cap-heading">
+                <h2>Give each handoff an owner.</h2>
+                <div class="sculpt" data-shape="0" aria-hidden="true"></div>
+              </div>
+              <p>
+                When requests stall between teams, we identify who has the information, who can make the
+                decision, and what that person needs to act.
+              </p>
+              <dl>
+                <div>
+                  <dt>In practice</dt>
+                  <dd>
+                    A new request reaches the right coordinator with the required details. Incomplete requests
+                    go back to the sender with a specific question.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we deliver</dt>
+                  <dd>Intake rules, responsibilities, and an escalation path.</dd>
+                </div>
+                <div>
+                  <dt>What to track</dt>
+                  <dd>Time waiting for assignment and requests sent back.</dd>
+                </div>
+              </dl>
+              <a class="inline" href="/work#intake"
+                >Explore request routing
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article id="integration">
+              <div class="cap-heading">
+                <h2>Keep records consistent across tools.</h2>
+                <div class="sculpt" data-shape="1" aria-hidden="true"></div>
+              </div>
+              <p>
+                We identify which system owns each field and how a change should reach the other systems. We
+                plan for duplicate records, partial updates, and outages.
+              </p>
+              <dl>
+                <div>
+                  <dt>In practice</dt>
+                  <dd>
+                    An invoice pulls the agreed price from purchasing and the quantity received from the
+                    warehouse. Accounts payable can see exactly where a mismatch began.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we deliver</dt>
+                  <dd>Field mappings, tested connections, and a reconciliation queue.</dd>
+                </div>
+                <div>
+                  <dt>What to track</dt>
+                  <dd>Records that disagree and time spent correcting them.</dd>
+                </div>
+              </dl>
+              <a class="inline" href="/work#billing"
+                >Explore invoice matching
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article id="automation">
+              <div class="cap-heading">
+                <h2>Automate the repeatable checks.</h2>
+                <div class="sculpt" data-shape="2" aria-hidden="true"></div>
+              </div>
+              <p>
+                We turn stable rules into a sequence of checks, then define where the process should stop and
+                who takes over. Each run leaves a record for review.
+              </p>
+              <dl>
+                <div>
+                  <dt>In practice</dt>
+                  <dd>
+                    A dispatch request passes through stock and zone checks. The system prepares a loading
+                    brief for a planner or flags the specific detail that needs attention.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we deliver</dt>
+                  <dd>A monitored workflow, exception handling, and a manual fallback.</dd>
+                </div>
+                <div>
+                  <dt>What to track</dt>
+                  <dd>Review time per order and exceptions requiring a second pass.</dd>
+                </div>
+              </dl>
+              <a class="inline" href="/work#dispatch"
+                >Explore dispatch planning
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article id="judgment">
+              <div class="cap-heading">
+                <h2>Bring context to the reviewer.</h2>
+                <div class="sculpt" data-shape="3" aria-hidden="true"></div>
+              </div>
+              <p>
+                We use AI where the input varies, such as a free-text request. We test ambiguous examples and
+                define what needs a person before any action is taken.
+              </p>
+              <dl>
+                <div>
+                  <dt>In practice</dt>
+                  <dd>
+                    A draft response pulls together the customer’s question and order history. A coordinator
+                    checks the sources, edits the draft, and decides whether to send it.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we deliver</dt>
+                  <dd>A review screen, source references, and rules for uncertain cases.</dd>
+                </div>
+                <div>
+                  <dt>What to track</dt>
+                  <dd>Material edits, incorrect suggestions, and total review time.</dd>
+                </div>
+              </dl>
+              <a class="inline" href="/work#intake"
+                >Explore request routing
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article id="tools">
+              <div class="cap-heading">
+                <h2>Put the decision in one place.</h2>
+                <div class="sculpt" data-shape="4" aria-hidden="true"></div>
+              </div>
+              <p>
+                When a team works across several tools, we build a focused view around one job. Each role sees
+                the records and actions it needs.
+              </p>
+              <dl>
+                <div>
+                  <dt>In practice</dt>
+                  <dd>
+                    A planner can inspect a held order, review stock, and assign a correction without copying
+                    details between a spreadsheet and an inbox.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we deliver</dt>
+                  <dd>Role-based screens, action history, and a guide for operators.</dd>
+                </div>
+                <div>
+                  <dt>What to track</dt>
+                  <dd>Time to resolve a hold and cases reopened after review.</dd>
+                </div>
+              </dl>
+              <a class="inline" href="/work#dispatch"
+                >Explore dispatch planning
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article id="reporting">
+              <div class="cap-heading">
+                <h2>Make the result traceable.</h2>
+                <div class="sculpt" data-shape="5" aria-hidden="true"></div>
+              </div>
+              <p>
+                We agree on the question behind each measure, the records that answer it, and the person
+                responsible for review. The client workspace keeps estimates separate from verified results.
+              </p>
+              <dl>
+                <div>
+                  <dt>In practice</dt>
+                  <dd>
+                    Finance can compare invoice review times across equivalent periods and inspect the
+                    exceptions behind a change before accepting a savings estimate.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we deliver</dt>
+                  <dd>Baseline definitions, connected measures, and an evidence review.</dd>
+                </div>
+                <div>
+                  <dt>What to track</dt>
+                  <dd>Coverage of source records and verified changes against baseline.</dd>
+                </div>
+              </dl>
+              <a class="inline" href="/work#billing"
+                >Explore invoice matching
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+              ></a>
+            </article>
+          </div>
+        </section>
+      </div>
+      <section class="pale">
+        <div class="wrap columns">
+          <h2>Where should<br />you start?</h2>
+          <div>
+            <p>
+              Choose a delay, an error, or a decision your team keeps revisiting. We’ll trace it back to the
+              rule, record, or handoff that needs attention.
+            </p>
+            <a class="inline" href="/approach#diagnose"
+              >How we evaluate a problem
+              <svg
+                class="arrow"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
 <footer>
  <div class="wrap">
- <div class="finish reveal"><h2>Where does work<br>slow down for you?</h2><a href="/contact" class="button">Start a conversation<svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+ <div class="finish reveal">
+          <h2>Tell us where<br />work gets stuck.</h2>
+          <a class="button" href="/contact"
+            >Get in touch<svg
+              class="arrow"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.55"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
  <div class="end"><a href="/" class="brand" aria-label="Delaro Systems home"><img src="/assets/brand/delaro-mark.png" alt="" width="1254" height="1254"><span>Delaro<small>Systems</small></span></a><nav aria-label="Footer"><a href="/approach">Approach</a>
 <a href="/capabilities" aria-current="page">Capabilities</a>
 <a href="/work">Work</a>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore an interactive dispatch planning example and see how Delaro distinguishes system activity from business impact.">
+  <meta name="description" content="Try three illustrative operating scenarios and explore the evidence needed to measure each change.">
   <meta name="theme-color" content="#0b131b">
   <meta property="og:title" content="Work — Delaro Systems">
-  <meta property="og:description" content="Explore an interactive dispatch planning example and see how Delaro distinguishes system activity from business impact.">
+  <meta property="og:description" content="Try three illustrative operating scenarios and explore the evidence needed to measure each change.">
   <meta property="og:type" content="website">
   <title>Work — Delaro Systems</title>
   <link rel="icon" href="/assets/brand/delaro-mark.png">
@@ -14,6 +14,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="/assets/guide.css">
+  <script src="/assets/guide.js" defer></script>
 </head>
 <body class="work" id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,21 +38,403 @@
  </div>
 </header>
 <main id="main">
-<section class="wrap lab">
-  <div><h1>Dispatch<br><em>readiness.</em></h1><p>Try an illustrative workflow. A planner needs to know whether an order is ready for review before reserving a dock.</p><p class="note">This example uses sample data. It never books a shipment.</p></div>
-  <form id="dispatch" class="demo">
-    <h2>Test a shipment</h2>
-    <label for="quantity">Cartons requested</label><input id="quantity" type="number" min="1" max="9999" value="84" required>
-    <label for="zone">Delivery zone</label><select id="zone"><option>Local</option><option>Regional</option><option>Unknown</option></select>
-    <p>Available stock is 120 cartons. Each pallet holds 24.</p>
-    <button class="button primary">Check readiness <svg class="arrow " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <output aria-live="polite">Enter a quantity and check the order.</output>
-  </form>
-</section><section class="paper"><div class="wrap spread"><h2 class="reveal">What would <br>count as impact?</h2><div><article class="row reveal"><h3>A ready brief</h3><p>A valid order produces a pallet count and proposed dock for a planner to review. A rejected order needs a correction. Both outcomes belong in the operating record.</p></article><article class="row reveal"><h3>Time returned to the team</h3><p>Compare the time people spend preparing equivalent orders before and after the change. Include time spent reviewing the brief and correcting exceptions.</p></article><article class="row reveal"><h3>Verified value</h3><p>Confirm how the team used the time it gained. More capacity can help a team handle extra orders, but it only reduces payroll costs if spending actually falls.</p></article></div></div></section>
-</main>
+      <div class="wrap">
+        <section class="split-title">
+          <h1>Work in <em>practice.</em></h1>
+          <p class="lead">
+            Test three common decisions with sample data. Change the inputs to see where a system can help and
+            where a person takes over.
+          </p>
+        </section>
+        <section class="examples" data-selector aria-label="Interactive examples">
+          <div class="choices" aria-label="Examples">
+            <a href="#dispatch"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5" /></svg
+              >Dispatch planning</a
+            ><a href="#billing"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3" /></svg
+              >Invoice matching</a
+            ><a href="#intake"
+              ><svg
+                class="symbol"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+              >Request routing</a
+            >
+          </div>
+          <div class="panels">
+            <article id="case-dispatch" data-name="dispatch">
+              <div class="trial">
+                <div class="case-copy">
+                  <h2>Is the order ready to load?</h2>
+                  <p>
+                    A planner needs stock confirmation and a delivery zone to assign a dock. Missing details
+                    used to surface after the truck was scheduled.
+                  </p>
+                  <div class="case-rule">
+                    <h3>Decision rule</h3>
+                    <p>
+                      120 cartons in stock. Each pallet holds 24. Local orders use dock A and regional orders
+                      use dock B.
+                    </p>
+                  </div>
+                </div>
+                <form id="dispatch" aria-label="Dispatch planning example">
+                  <div class="test-tools">
+                    <b>Sample data</b><button class="swap" type="button">Try an exception</button>
+                  </div>
+                  <div class="pair">
+                    <label
+                      >Cartons requested<input
+                        name="quantity"
+                        id="quantity"
+                        type="number"
+                        required
+                        min="1"
+                        max="9999"
+                        value="84" /></label
+                    ><label
+                      >Delivery zone<select name="zone" id="zone">
+                        <option>Local</option>
+                        <option>Regional</option>
+                        <option>Unknown</option>
+                      </select></label
+                    >
+                  </div>
+                  <button class="button primary">
+                    Check readiness
+                    <svg
+                      class="arrow"
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 12h17m-7-7 7 7-7 7" />
+                    </svg>
+                  </button>
+                  <div class="result">
+                    <span class="caption">Decision</span
+                    ><output aria-live="polite"
+                      >Ready for review. Plan 4 pallets at dock A. A planner must confirm the booking.</output
+                    >
+                  </div>
+                </form>
+              </div>
+              <div class="compare">
+                <h2>What changes</h2>
+                <div>
+                  <h3>Before</h3>
+                  <p>
+                    Dispatch staff look up each order in two systems and chase missing information by email.
+                  </p>
+                </div>
+                <div>
+                  <h3>With the new process</h3>
+                  <p>
+                    A stock or zone problem stops the request before booking. Valid orders reach the planner
+                    with a proposed dock and pallet count.
+                  </p>
+                </div>
+                <div>
+                  <h3>How to measure it</h3>
+                  <p>
+                    Compare planner time per order, including corrections. Check for missed loads so that
+                    faster preparation doesn’t hide more scheduling errors.
+                  </p>
+                </div>
+                <a class="inline" href="/capabilities#automation"
+                  >Workflow automation
+                  <svg
+                    class="arrow"
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.55"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+            <article id="case-billing" data-name="billing">
+              <div class="trial">
+                <div class="case-copy">
+                  <h2>Do the invoice and receipt agree?</h2>
+                  <p>
+                    An accounts payable clerk needs to know which invoices match the purchase order and which
+                    ones need a closer look.
+                  </p>
+                  <div class="case-rule">
+                    <h3>Decision rule</h3>
+                    <p>
+                      The purchase order specifies $25 per unit. The warehouse recorded 48 units received.
+                      Both values must match.
+                    </p>
+                  </div>
+                </div>
+                <form id="billing" aria-label="Invoice matching example">
+                  <div class="test-tools">
+                    <b>Sample data</b><button class="swap" type="button">Try an exception</button>
+                  </div>
+                  <div class="pair">
+                    <label
+                      >Units invoiced<input
+                        name="units"
+                        id="units"
+                        type="number"
+                        required
+                        min="1"
+                        max="9999"
+                        value="48" /></label
+                    ><label
+                      >Price per unit (USD)<input
+                        name="price"
+                        id="price"
+                        type="number"
+                        required
+                        min="1"
+                        max="10000"
+                        value="25"
+                    /></label>
+                  </div>
+                  <button class="button primary">
+                    Compare records
+                    <svg
+                      class="arrow"
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 12h17m-7-7 7 7-7 7" />
+                    </svg>
+                  </button>
+                  <div class="result">
+                    <span class="caption">Decision</span
+                    ><output aria-live="polite"
+                      >Ready for review. All 48 units match at $25 each. Finance can review the $1,200 invoice
+                      for payment.</output
+                    >
+                  </div>
+                </form>
+              </div>
+              <div class="compare">
+                <h2>What changes</h2>
+                <div>
+                  <h3>Before</h3>
+                  <p>
+                    A clerk opens the order and receipt separately for every invoice. A discrepancy can wait
+                    in the payment queue until the due date.
+                  </p>
+                </div>
+                <div>
+                  <h3>With the new process</h3>
+                  <p>
+                    The check identifies whether price, quantity, or both need attention. Finance retains
+                    payment authority.
+                  </p>
+                </div>
+                <div>
+                  <h3>How to measure it</h3>
+                  <p>
+                    Track review minutes per invoice, payment delays, and exceptions cleared incorrectly.
+                    Check for changes in invoice complexity.
+                  </p>
+                </div>
+                <a class="inline" href="/capabilities#integration"
+                  >Systems integration
+                  <svg
+                    class="arrow"
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.55"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+            <article id="case-intake" data-name="intake">
+              <div class="trial">
+                <div class="case-copy">
+                  <h2>Who should take the next step?</h2>
+                  <p>
+                    A shared inbox receives new orders and service requests. Coordinators need enough context
+                    to route each one without another round of forwarding.
+                  </p>
+                  <div class="case-rule">
+                    <h3>Decision rule</h3>
+                    <p>
+                      Sales handles new orders. Support owns service issues. Missing references and unclear
+                      requests need a coordinator.
+                    </p>
+                  </div>
+                </div>
+                <form id="intake" aria-label="Request routing example">
+                  <div class="test-tools">
+                    <b>Sample data</b><button class="swap" type="button">Try an exception</button>
+                  </div>
+                  <div class="pair">
+                    <label
+                      >Request type<select name="topic" id="topic">
+                        <option>New order</option>
+                        <option>Service issue</option>
+                        <option>Unclear</option>
+                      </select></label
+                    ><label
+                      >Customer reference<select name="record" id="record">
+                        <option>Present</option>
+                        <option>Missing</option>
+                      </select></label
+                    >
+                  </div>
+                  <button class="button primary">
+                    Route request
+                    <svg
+                      class="arrow"
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 12h17m-7-7 7 7-7 7" />
+                    </svg>
+                  </button>
+                  <div class="result">
+                    <span class="caption">Decision</span
+                    ><output aria-live="polite"
+                      >Ready for sales. A coordinator can assign the new order with its customer reference
+                      attached.</output
+                    >
+                  </div>
+                </form>
+              </div>
+              <div class="compare">
+                <h2>What changes</h2>
+                <div>
+                  <h3>Before</h3>
+                  <p>
+                    The first person to open the inbox forwards each message. Incomplete requests often come
+                    back after another team has read them.
+                  </p>
+                </div>
+                <div>
+                  <h3>With the new process</h3>
+                  <p>
+                    A routing rule suggests the owner and flags anything incomplete for a coordinator. No
+                    customer communication goes out automatically.
+                  </p>
+                </div>
+                <div>
+                  <h3>How to measure it</h3>
+                  <p>
+                    Check time to first owner, reassignment rate, and unresolved requests. An instant
+                    assignment is only useful if it reaches the right person.
+                  </p>
+                </div>
+                <a class="inline" href="/capabilities#process"
+                  >Process redesign
+                  <svg
+                    class="arrow"
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.55"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+        </section>
+        <p class="disclosure">
+          These examples run in your browser. They use illustrative rules and make no changes to live systems.
+        </p>
+      </div>
+    </main>
 <footer>
  <div class="wrap">
- <div class="finish reveal"><h2>Where does work<br>slow down for you?</h2><a href="/contact" class="button">Start a conversation<svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+ <div class="finish reveal">
+          <h2>Which decision slows<br />your team down?</h2>
+          <a class="button" href="/contact"
+            >Discuss your process<svg
+              class="arrow"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.55"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
  <div class="end"><a href="/" class="brand" aria-label="Delaro Systems home"><img src="/assets/brand/delaro-mark.png" alt="" width="1254" height="1254"><span>Delaro<small>Systems</small></span></a><nav aria-label="Footer"><a href="/approach">Approach</a>
 <a href="/capabilities">Capabilities</a>
 <a href="/work" aria-current="page">Work</a>

@@ -15,9 +15,9 @@ Then open `http://localhost:4173`.
 ## Routes
 
 - `/` — homepage
-- `/approach` — diagnosis-led methodology
-- `/capabilities` — possible interventions
-- `/work` — interactive dispatch example and evidence standard
+- `/approach` — four stages of an engagement with a running dispatch example
+- `/capabilities` — six capabilities with keyboard navigation and shareable links
+- `/work` — interactive dispatch, invoice, and request routing examples
 - `/company` — operating philosophy
 - `/contact` — operational inquiry form
 
@@ -52,7 +52,11 @@ The in-function throttle is defense in depth; serverless instances do not share 
 - Navigation, the mobile menu, active-section state, reduced motion, reduced transparency, and increased contrast preferences are supported.
 - Client login links to the existing Delaro portal. The public site has no access to client data.
 - No privacy or terms routes are published because approved legal content was not supplied.
-- Work contains a local illustrative dispatch exercise with no connection to production shipments or customer data.
+- Work uses sample data and local browser logic only. The three examples never initiate transactions, issue approvals, or send customer details.
+
+## Public guides
+
+Only Approach, Capabilities, Work, and Company load `assets/guide.css` and `assets/guide.js`. The homepage has its own animation. Capabilities and Work use link fragments so a visitor can share a specific topic or example. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics. Try an exception in each of the three exercises, then reset the sample.
 
 ## Homepage motion
 
