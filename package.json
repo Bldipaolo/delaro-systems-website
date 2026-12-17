@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs",
-    "typecheck": "node --check script.js && node --check api/contact.js && node --check scripts/build.mjs && node --check scripts/lint.mjs",
+    "typecheck": "node --check script.js && node --check assets/horizon.js && node --check api/contact.js && node --check scripts/build.mjs && node --check scripts/lint.mjs",
     "test": "node scripts/test-contact.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },

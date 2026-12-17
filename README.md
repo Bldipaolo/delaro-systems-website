@@ -17,7 +17,7 @@ Then open `http://localhost:4173`.
 - `/` — homepage
 - `/approach` — diagnosis-led methodology
 - `/capabilities` — possible interventions
-- `/work` — verified work index and evidence standard
+- `/work` — interactive dispatch example and evidence standard
 - `/company` — operating philosophy
 - `/contact` — operational inquiry form
 
@@ -27,7 +27,7 @@ Then open `http://localhost:4173`.
 npm run check
 ```
 
-This runs link/structure linting, JavaScript syntax checks, and a static production build into `dist/`.
+This runs link/structure linting, JavaScript syntax checks, mocked contact endpoint tests, and a static production build into `dist/`.
 
 ## Contact delivery
 
@@ -44,12 +44,18 @@ Without these values, the endpoint intentionally returns `503 CONTACT_NOT_CONFIG
 
 ### Production abuse protection
 
-The in-function throttle is defense in depth; serverless instances do not share its memory. Before launch, add a Vercel Firewall rate-limit rule for `POST /api/contact` (recommended starting policy: 5 requests per IP per 15 minutes), observe it in log-only mode, review legitimate traffic, and then publish it in Vercel. This repository is not currently linked to a Vercel project, so that shared edge rule cannot be staged from this checkout.
+The in-function throttle is defense in depth; serverless instances do not share its memory. Before launch, add a Vercel Firewall rate-limit rule for `POST /api/contact` (recommended starting policy: 5 requests per IP per 15 minutes), observe it in log-only mode, review legitimate traffic, and then publish it in Vercel. Deploy this repository separately from the client platform.
 
 ## Implementation notes
 
 - Public pages are intentionally framework-free; there is no runtime client dependency.
 - Navigation, the mobile menu, active-section state, reduced motion, reduced transparency, and increased contrast preferences are supported.
-- No Client Login is shown because no functioning portal route exists.
+- Client login links to the existing Delaro portal. The public site has no access to client data.
 - No privacy or terms routes are published because approved legal content was not supplied.
-- No public case studies are shown because no verified public engagements were supplied.
+- Work contains a local illustrative dispatch exercise with no connection to production shipments or customer data.
+
+## Homepage motion
+
+A four-pose WebGL mesh in `assets/horizon.js` follows the native scroll position. The bottom navigation links to each chapter. Use Pause to freeze the artwork. Reduced motion, Save-Data, and missing WebGL use local WebP stills. Inter and Manrope are served locally with licenses in `assets/fonts/`.
+
+For a browser check, scroll through all four shapes, pause and resume, try keyboard navigation and the mobile menu, and verify reduced motion. In Work, try 84 cartons locally, 165 regionally, and an unknown zone. The three results should be a four-pallet plan, a 45-carton shortage, and a request for zone confirmation.

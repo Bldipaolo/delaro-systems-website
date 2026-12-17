@@ -1,267 +1,234 @@
-const header = document.querySelector('[data-header]');
-const menuToggle = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#primary-nav');
-const navLinks = [...document.querySelectorAll('[data-section-link]')];
+const header = document.querySelector('header');
+const menu = document.querySelector('#menu');
+const toggle = document.querySelector('.toggle');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const contactForm = document.querySelector('[data-contact-form]');
-const mediaStages = [...document.querySelectorAll('[data-media-stage]')];
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const mobileNavigation = window.matchMedia('(max-width: 820px)');
-const saveData = navigator.connection?.saveData === true;
-const supportsIntersectionObserver = 'IntersectionObserver' in window;
+const story = document.querySelector('.story');
+const clamp = (v, max = 1) => Math.max(0, Math.min(max, v));
 
-if (!reduceMotion.matches && supportsIntersectionObserver) document.documentElement.classList.add('motion-ready');
-
-const closeMenu = ({ returnFocus = false } = {}) => {
-  if (!navigation || !menuToggle) return;
-  navigation.classList.remove('is-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-  if (mobileNavigation.matches) navigation.inert = true;
-  document.body.classList.remove('menu-open');
-  if (returnFocus) menuToggle.focus();
-};
-
-const openMenu = ({ moveFocus = false } = {}) => {
-  if (!navigation || !menuToggle) return;
-  navigation.inert = false;
-  navigation.classList.add('is-open');
-  menuToggle.setAttribute('aria-expanded', 'true');
-  document.body.classList.add('menu-open');
-  if (moveFocus) requestAnimationFrame(() => navigation.querySelector('a')?.focus());
-};
-
-const syncNavigationMode = () => {
-  if (!navigation || !menuToggle) return;
-  if (mobileNavigation.matches) {
-    closeMenu();
-  } else {
-    navigation.inert = false;
-    navigation.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('menu-open');
-  }
-};
-
-menuToggle?.addEventListener('click', (event) => {
-  if (!navigation) return;
-  if (navigation.classList.contains('is-open')) closeMenu();
-  else openMenu({ moveFocus: event.detail === 0 });
-});
-
-navigation?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => closeMenu());
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && navigation?.classList.contains('is-open')) {
-    closeMenu({ returnFocus: true });
-  }
-});
-
-document.addEventListener('pointerdown', (event) => {
-  if (!navigation?.classList.contains('is-open')) return;
-  if (!header?.contains(event.target)) closeMenu();
-});
-
-mobileNavigation.addEventListener('change', syncNavigationMode);
-syncNavigationMode();
-
-const managedVideos = new Set();
-
-const pauseManagedVideos = () => {
-  managedVideos.forEach((video) => video.pause());
-};
-
-const syncManagedVideo = (video) => {
-  const shouldPlay = video.dataset.inViewport === 'true'
-    && document.visibilityState === 'visible'
-    && !reduceMotion.matches;
-  if (shouldPlay) video.play().catch(() => {});
-  else video.pause();
-};
-
-const hydrateVideoStage = (stage) => {
-  if (stage.dataset.videoHydrated === 'true' || reduceMotion.matches || saveData) return;
-
-  const webm = stage.dataset.videoWebm;
-  const mp4 = stage.dataset.videoMp4;
-  if (!webm && !mp4) return;
-
-  stage.dataset.videoHydrated = 'true';
-  const video = document.createElement('video');
-  const poster = stage.querySelector('.media-stage-poster img');
-  video.className = 'media-stage-video';
-  video.muted = true;
-  video.playsInline = true;
-  video.loop = stage.dataset.videoLoop === 'true';
-  video.preload = 'metadata';
-  video.setAttribute('aria-hidden', 'true');
-  if (poster?.currentSrc || poster?.src) video.poster = poster.currentSrc || poster.src;
-
-  if (webm) {
-    const source = document.createElement('source');
-    source.src = webm;
-    source.type = 'video/webm';
-    video.append(source);
-  }
-  if (mp4) {
-    const source = document.createElement('source');
-    source.src = mp4;
-    source.type = 'video/mp4';
-    video.append(source);
-  }
-
-  stage.querySelector('.media-stage-poster')?.after(video);
-  managedVideos.add(video);
-  video.addEventListener('canplay', () => stage.classList.add('is-video-ready'), { once: true });
-
-  if (stage.dataset.videoAutoplay === 'true' && supportsIntersectionObserver) {
-    const playbackObserver = new IntersectionObserver(([entry]) => {
-      video.dataset.inViewport = String(entry.isIntersecting);
-      syncManagedVideo(video);
-    }, { threshold: 0.2 });
-    playbackObserver.observe(stage);
-  }
-
-  video.load();
-};
-
-if (!reduceMotion.matches && !saveData) {
-  if (supportsIntersectionObserver) {
-    const videoHydrationObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        hydrateVideoStage(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '240px 0px', threshold: 0 });
-    mediaStages.forEach((stage) => videoHydrationObserver.observe(stage));
-  } else {
-    mediaStages.forEach(hydrateVideoStage);
-  }
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
 }
-
-document.addEventListener('visibilitychange', () => {
-  managedVideos.forEach(syncManagedVideo);
+toggle.addEventListener('click', () => {
+  const open = !menu.classList.contains('open');
+  setMenu(open);
+  if (open) menu.querySelector('a').focus({ preventScroll: true });
 });
-
-reduceMotion.addEventListener('change', ({ matches }) => {
-  document.documentElement.classList.toggle('motion-ready', !matches && supportsIntersectionObserver);
-  if (matches) pauseManagedVideos();
-  else {
-    mediaStages.forEach(hydrateVideoStage);
-    managedVideos.forEach(syncManagedVideo);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
   }
 });
-
-if (header && supportsIntersectionObserver) {
-  const headerSentinel = document.createElement('span');
-  headerSentinel.className = 'header-sentinel';
-  headerSentinel.setAttribute('aria-hidden', 'true');
-  header.before(headerSentinel);
-
-  const headerObserver = new IntersectionObserver(([entry]) => {
-    header.classList.toggle('is-scrolled', !entry.isIntersecting);
+for (const event of ['click', 'focusin'])
+  document.addEventListener(event, (e) => {
+    if (!header.contains(e.target) || (event === 'click' && e.target.closest('a'))) setMenu(false);
   });
-  headerObserver.observe(headerSentinel);
-} else {
-  header?.classList.toggle('is-scrolled', window.scrollY > 12);
-}
+matchMedia('(max-width:850px)').addEventListener('change', () => setMenu(false));
 
-if (supportsIntersectionObserver) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-current', link.dataset.sectionLink === entry.target.id);
-      });
-    });
-  }, { rootMargin: '-30% 0px -60%', threshold: 0 });
-
-  navLinks.forEach((link) => {
-    const section = document.getElementById(link.dataset.sectionLink);
-    if (section) sectionObserver.observe(section);
-  });
-}
-
-if (!reduceMotion.matches && supportsIntersectionObserver) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -12%', threshold: 0.08 });
-
-  const registerReveal = (element, order = 0) => {
-    if (!element || element.closest('.hero, .page-hero, .contact-page')) return;
-    element.classList.add('motion-reveal');
-    element.style.setProperty('--motion-order', String(Math.min(order, 4)));
-    revealObserver.observe(element);
+function chapterMotion() {
+  const chapters = [...story.querySelectorAll('.chapter')];
+  const links = [...story.querySelectorAll('.tracker a')];
+  const next = story.querySelector('.scroll');
+  const controls = story.querySelector('.controls');
+  const pause = story.querySelector('.pause');
+  const stage = story.querySelector('.stage');
+  const canvas = stage.querySelector('canvas');
+  let draw,
+    previous = 0,
+    seconds = 0,
+    step = 0,
+    lastY = -1,
+    frame = 0,
+    active = -1;
+  let mouseX = 0,
+    mouseY = 0,
+    x = 0,
+    y = 0;
+  let height,
+    total,
+    paused = false;
+  const refresh = () => {
+    if (!frame) frame = requestAnimationFrame(render);
   };
-
-  document.querySelectorAll('main section:not(.hero):not(.page-hero):not(.contact-page) h2').forEach((heading) => {
-    registerReveal(heading);
-    const supportingCopy = heading.parentElement?.querySelector('.section-lede, .large-copy');
-    if (supportingCopy) registerReveal(supportingCopy, 1);
-  });
-
-  const sequenceSelectors = [
-    '.method-sequence',
-    '.diagnostic-sequence',
-    '.capability-list',
-    '.capability-detail-list',
-    '.relationship-cycle',
-    '.evidence-sequence',
-    '.company-principles',
-  ];
-
-  sequenceSelectors.forEach((selector) => {
-    document.querySelectorAll(selector).forEach((sequence) => {
-      sequence.classList.add('motion-sequence');
-      [...sequence.children].forEach((item, index) => {
-        item.style.setProperty('--motion-order', String(Math.min(index, 5)));
+  function resize() {
+    height = chapters[0].getBoundingClientRect().height;
+    total = story.offsetHeight;
+    lastY = -1;
+    refresh();
+  }
+  function render(now) {
+    frame = 0;
+    if (document.hidden) return;
+    if (lastY !== scrollY) {
+      lastY = scrollY;
+      const at = clamp(lastY / height, chapters.length - 1);
+      const idx = Math.round(at);
+      const rest = at - Math.floor(at);
+      step = Math.floor(at) + rest * rest * (3 - 2 * rest);
+      header.classList.toggle('past', scrollY > total - innerHeight + 24);
+      chapters.forEach((chapter, i) => {
+        const delta = lastY / height - i;
+        const copy = chapter.firstElementChild;
+        const fade = clamp((Math.abs(delta) - 0.12) / 0.57);
+        const animated = !reduceMotion.matches && height <= innerHeight + 2 && !paused;
+        copy.style.opacity = animated ? 1 - fade * fade : '';
+        copy.style.transform = animated ? 'translateY(' + delta * height * 0.27 + 'px)' : '';
       });
-      revealObserver.observe(sequence);
-    });
+      if (idx !== active) {
+        active = idx;
+        links.forEach((link, i) => {
+          if (idx === i) link.setAttribute('aria-current', 'step');
+          else link.removeAttribute('aria-current');
+        });
+        next.href = links[idx + 1]?.hash || '#connect';
+        next.setAttribute(
+          'aria-label',
+          links[idx + 1] ? 'Scroll to ' + links[idx + 1].ariaLabel : 'Scroll to contact',
+        );
+      }
+      links[idx].style.setProperty('--fill', 0.2 + 0.8 * clamp(at - idx + 0.5));
+      const exit = clamp((scrollY + innerHeight - total) / (innerHeight * 0.14));
+      controls.style.visibility = exit === 1 ? 'hidden' : '';
+      controls.style.opacity = 1 - exit;
+    }
+    if (!draw || reduceMotion.matches || paused || scrollY >= total) return;
+    const dt = Math.min(now - previous, 50);
+    previous = now;
+    seconds += dt * 0.00038;
+    x += (mouseX - x) * (1 - Math.exp(-dt / 230));
+    y += (mouseY - y) * (1 - Math.exp(-dt / 230));
+    draw(step, seconds, x, y);
+    stage.classList.add('live');
+    refresh();
+  }
+  function loadArt() {
+    stage.classList.remove('live');
+    pause.hidden = true;
+    if (reduceMotion.matches || navigator.connection?.saveData) return;
+    import('/assets/horizon.js')
+      .then(({ makeHorizon }) => {
+        draw = makeHorizon(canvas);
+        pause.hidden = !draw;
+        refresh();
+      })
+      .catch(() => {
+        draw = null;
+      });
+  }
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+    pause.querySelector('path').setAttribute('d', paused ? 'M4 2L13 8 4 14Z' : 'M5 3v10M11 3v10');
+    story.classList.toggle('paused', paused);
+    resize();
   });
-
-  document.querySelectorAll('.architecture-line i, .relationship-orbit i, .impact-axis i, .starting-flow i').forEach((line) => {
-    line.classList.add('motion-line');
-    revealObserver.observe(line);
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    draw = null;
+    pause.hidden = true;
+    stage.classList.remove('live');
   });
-
-  const prepareDiagram = (diagram, pathSelector, nodeSelector, emphasisSelector) => {
-    if (!diagram) return;
-    diagram.classList.add('motion-diagram');
-    diagram.querySelectorAll(pathSelector).forEach((path, index) => {
-      path.setAttribute('pathLength', '1');
-      path.classList.add('motion-path');
-      path.style.setProperty('--motion-order', String(Math.min(index, 5)));
-    });
-    diagram.querySelectorAll(nodeSelector).forEach((node, index) => {
-      node.classList.add('motion-node');
-      node.style.setProperty('--motion-order', String(Math.min(index, 5)));
-    });
-    diagram.querySelectorAll(emphasisSelector).forEach((element) => {
-      element.classList.add('motion-emphasis');
-    });
-    revealObserver.observe(diagram);
-  };
-
-  prepareDiagram(
-    document.querySelector('.friction-diagram'),
-    '.lane-lines path, .flow-path path, .friction-marker line',
-    '.flow-node, .friction-marker circle, .friction-marker text',
-    '.friction-marker circle:last-of-type',
+  canvas.addEventListener('webglcontextrestored', loadArt);
+  addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'mouse') {
+        mouseX = e.clientX / innerWidth - 0.5;
+        mouseY = 0.5 - e.clientY / innerHeight;
+      }
+    },
+    { passive: true },
   );
-  prepareDiagram(
-    document.querySelector('.operating-map'),
-    '.map-lanes path, .map-connections path, .map-friction path',
-    '.map-flow > g, .map-friction circle, .map-support',
-    '.map-friction circle',
-  );
+  reduceMotion.addEventListener('change', () => {
+    if (paused) pause.click();
+    resize();
+    if (!draw) loadArt();
+    else stage.classList.toggle('live', !reduceMotion.matches);
+  });
+  new ResizeObserver(resize).observe(story);
+  addEventListener('resize', resize);
+  addEventListener('scroll', refresh, { passive: true });
+  document.addEventListener('visibilitychange', refresh);
+
+  document.addEventListener('focusin', (e) => {
+    const chapter = e.target.closest('.chapter');
+    if (chapter && e.target.matches(':focus-visible'))
+      chapter.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+  resize();
+  loadArt();
 }
+if (story) chapterMotion();
 
+const picture = document.querySelector('picture img');
+function updatePage() {
+  header.classList.toggle('scrolled', scrollY > 16);
+  if (picture && !reduceMotion.matches)
+    picture.style.transform = 'translateY(' + clamp(scrollY / innerHeight) * 6 + '%) scale(1.15)';
+}
+updatePage();
+addEventListener('scroll', updatePage, { passive: true });
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries)
+        if (isIntersecting) {
+          if (!reduceMotion.matches)
+            target.animate(
+              [
+                { opacity: 0.2, transform: 'translateY(24px)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              { duration: 750, easing: 'cubic-bezier(.23,1,.32,1)' },
+            );
+          observer.unobserve(target);
+        }
+    },
+    { threshold: 0.08 },
+  );
+  document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+}
+const demo = document.querySelector('#dispatch');
+if (demo) {
+  const result = demo.querySelector('output');
+  demo.addEventListener('input', () => {
+    result.className = '';
+    result.value = 'Check the revised order.';
+  });
+  demo.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cartons = demo.elements.quantity.valueAsNumber;
+    const zone = demo.elements.zone.value;
+    const pallets = Math.ceil(cartons / 24);
+    result.classList.toggle('hold', cartons > 120 || zone === 'Unknown');
+    result.value =
+      cartons > 120
+        ? 'On hold. Stock is short by ' +
+          (cartons - 120) +
+          ' carton' +
+          (cartons === 121 ? '' : 's') +
+          '. Ask inventory control to review the order.'
+        : zone === 'Unknown'
+          ? 'On hold. Confirm the delivery zone before assigning a dock.'
+          : 'Ready for review. Plan ' +
+            pallets +
+            ' pallet' +
+            (pallets === 1 ? '' : 's') +
+            ' at dock ' +
+            (zone === 'Local' ? 'A' : 'B') +
+            '. A planner must confirm the booking.';
+    if (!reduceMotion.matches)
+      result.animate(
+        [
+          { opacity: 0.25, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 240, easing: 'ease-out' },
+      );
+  });
+}
 if (contactForm) {
   const startedAt = contactForm.querySelector('[data-started-at]');
   const status = contactForm.querySelector('[data-form-status]');
@@ -273,8 +240,12 @@ if (contactForm) {
   };
 
   const clearErrors = () => {
-    contactForm.querySelectorAll('[aria-invalid="true"]').forEach((field) => field.removeAttribute('aria-invalid'));
-    contactForm.querySelectorAll('.field-error').forEach((error) => { error.textContent = ''; });
+    contactForm
+      .querySelectorAll('[aria-invalid="true"]')
+      .forEach((field) => field.removeAttribute('aria-invalid'));
+    contactForm.querySelectorAll('.field-error').forEach((error) => {
+      error.textContent = '';
+    });
     status.textContent = '';
     status.className = 'form-status';
   };
@@ -299,9 +270,11 @@ if (contactForm) {
     const fields = {};
     for (const name of ['name', 'email', 'company', 'challenge']) {
       const field = contactForm.elements.namedItem(name);
-      if (!field.checkValidity()) fields[name] = field.validity.typeMismatch ? 'Enter a valid work email.' : 'Complete this field.';
+      if (!field.checkValidity())
+        fields[name] = field.validity.typeMismatch ? 'Enter a valid work email.' : 'Complete this field.';
     }
-    if (contactForm.elements.namedItem('challenge').value.trim().length < 30) fields.challenge = 'Describe the operational challenge in at least 30 characters.';
+    if (contactForm.elements.namedItem('challenge').value.trim().length < 30)
+      fields.challenge = 'Describe the operational challenge in at least 30 characters.';
 
     if (Object.keys(fields).length) {
       showErrors(fields);
@@ -323,7 +296,9 @@ if (contactForm) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
       });
-      const result = await response.json().catch(() => ({ ok: false, message: 'The service returned an unexpected response.' }));
+      const result = await response
+        .json()
+        .catch(() => ({ ok: false, message: 'The service returned an unexpected response.' }));
       if (!response.ok || !result.ok) {
         showErrors(result.fields);
         throw new Error(result.message || 'Your inquiry could not be delivered.');
@@ -338,7 +313,7 @@ if (contactForm) {
     } finally {
       submit.disabled = false;
       contactForm.removeAttribute('aria-busy');
-      submitLabel.textContent = 'Send Inquiry';
+      submitLabel.textContent = 'Send inquiry';
     }
   });
 }
