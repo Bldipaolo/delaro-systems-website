@@ -161,13 +161,13 @@ function chapterMotion() {
       if (textY !== scroll) refresh();
       return;
     }
-    const at = progress(ribbonY);
-    const base = Math.floor(at);
-    const step = base + smooth(at - base);
+    // Let the camera travel through chapter boundaries without stopping
+    // and starting again at every heading.
+    const journey = progress(ribbonY) / (chapters.length - 1);
     seconds += dt * 0.00038;
     x += (mouseX - x) * (1 - Math.exp(-dt / 230));
     y += (mouseY - y) * (1 - Math.exp(-dt / 230));
-    draw(step, seconds, x, y);
+    draw(journey, seconds, x, y);
     if (!stage.classList.contains('live')) stage.classList.add('live');
     refresh();
   }

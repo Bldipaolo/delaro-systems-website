@@ -1,64 +1,27 @@
 // A continuous ruled surface. Each control point describes the spine (xyz),
 // the span of the glass fins (xyz), and the amount of bow in the span.
-const poses = [
-  [
-    [-1.35, -0.82, 0.4, 0.3, 0.08, 0.02, 0.05],
-    [-0.65, -0.455, 0.34, 0.12, 0.26, 0.1, 0.07],
-    [-0.28, -0.38, 0.27, 0.2, 0.33, 0.22, 0.1],
-    [0.025, -0.23, 0.22, 0.25, 0.34, 0.28, 0.1],
-    [0.13, -0.04, 0.13, 0.43, 0.04, 0.15, 0.09],
-    [0.015, 0.13, 0.04, 0.38, -0.17, -0.12, 0.13],
-    [-0.025, 0.26, -0.12, 0.26, -0.26, -0.23, 0.08],
-    [0.22, 0.39, -0.18, 0.4, -0.26, -0.08, 0.09],
-    [0.71, 0.59, -0.23, 0.44, -0.18, 0.04, 0.1],
-    [1.04, 0.88, -0.27, 0.44, -0.18, 0.04, 0.1],
-  ],
-  [
-    [-0.79, -0.6, -0.15, 0.13, 0.1, 0.2, 0.15],
-    [-0.52, -0.36, -0.17, 0.03, 0.22, 0.21, 0.11],
-    [-0.22, -0.15, -0.15, 0.24, 0.24, 0.15, 0.08],
-    [-0.09, 0.14, -0.12, 0.23, 0.02, 0.1, 0.08],
-    [0.1, 0.23, -0.07, 0.15, -0.21, 0.16, 0.12],
-    [0.26, 0.02, 0.11, -0.2, -0.16, 0.3, 0.08],
-    [0.09, -0.16, 0.26, -0.15, 0.18, 0.18, 0.1],
-    [-0.1, -0.09, 0.32, 0.21, 0.13, -0.12, 0.06],
-    [-0.04, 0.23, 0.37, 0.19, -0.09, -0.17, 0.06],
-    [0.67, 0.81, 0.45, 0.35, -0.06, 0.09, 0.08],
-  ],
-  [
-    [-0.78, -0.66, 0.31, 0.2, 0.1, -0.1, 0.08],
-    [-0.51, -0.48, 0.25, 0.34, 0.13, -0.15, 0.02],
-    [-0.23, -0.33, 0.16, 0.37, 0.12, -0.22, 0.04],
-    [-0.06, -0.19, 0.11, 0.29, 0.1, -0.18, 0.04],
-    [0.01, -0.06, 0.06, 0.14, -0.06, -0.22, 0.04],
-    [0.05, 0.07, 0.01, 0.13, -0.065, -0.24, 0.04],
-    [0.13, 0.22, -0.05, 0.27, -0.055, -0.15, 0.03],
-    [0.25, 0.35, -0.12, 0.36, -0.03, -0.03, 0.06],
-    [0.39, 0.52, -0.17, 0.3, -0.08, 0.05, 0.07],
-    [0.58, 0.79, -0.21, 0.24, -0.14, 0.17, 0.11],
-  ],
-  [
-    [-1.3, -0.38, -0.4, 0.31, 0.04, 0.06, 0.05],
-    [-0.84, -0.29, -0.32, 0.32, 0.09, 0.07, 0.05],
-    [-0.51, -0.25, -0.25, 0.26, 0.12, 0.1, 0.04],
-    [-0.25, -0.17, -0.21, 0.14, 0.2, 0.18, 0.06],
-    [-0.08, -0.11, -0.15, 0.11, 0.24, 0.25, 0.04],
-    [0.042, -0.02, -0.06, -0.05, 0.26, 0.3, 0.06],
-    [0.16, 0.09, 0.08, -0.18, 0.24, 0.32, 0.11],
-    [0.24, 0.22, 0.15, -0.29, 0.16, 0.24, 0.08],
-    [0.33, 0.38, 0.23, -0.34, 0.09, 0.09, 0.09],
-    [0.5, 0.7, 0.32, -0.34, 0.09, 0.06, 0.09],
-  ],
+const spine = [
+  [-1.35, -0.82, 0.4, 0.3, 0.08, 0.02, 0.05],
+  [-0.65, -0.455, 0.34, 0.12, 0.26, 0.1, 0.07],
+  [-0.28, -0.38, 0.27, 0.2, 0.33, 0.22, 0.1],
+  [0.025, -0.23, 0.22, 0.25, 0.34, 0.28, 0.1],
+  [0.13, -0.04, 0.13, 0.43, 0.04, 0.15, 0.09],
+  [0.015, 0.13, 0.04, 0.38, -0.17, -0.12, 0.13],
+  [-0.025, 0.26, -0.12, 0.26, -0.26, -0.23, 0.08],
+  [0.22, 0.39, -0.18, 0.4, -0.26, -0.08, 0.09],
+  [0.71, 0.59, -0.23, 0.44, -0.18, 0.04, 0.1],
+  [1.04, 0.88, -0.27, 0.44, -0.18, 0.04, 0.1],
 ];
 
-function point(pose, u, v) {
-  const t = u * (pose.length - 1);
-  const i = Math.min(Math.floor(t), pose.length - 2);
+function point(u, v) {
+  u = Math.max(0, Math.min(1, u));
+  const t = u * (spine.length - 1);
+  const i = Math.min(Math.floor(t), spine.length - 2);
   const f = t - i;
-  const [x, y, z, a, b, c, bow] = pose[i].map((q, k) => {
-    const p = pose[Math.max(0, i - 1)][k];
-    const r = pose[i + 1][k];
-    const s = pose[Math.min(i + 2, pose.length - 1)][k];
+  const [x, y, z, a, b, c, bow] = spine[i].map((q, k) => {
+    const p = spine[Math.max(0, i - 1)][k];
+    const r = spine[i + 1][k];
+    const s = spine[Math.min(i + 2, spine.length - 1)][k];
     return q + 0.5 * f * (r - p + f * (2 * p - 5 * q + 4 * r - s + f * (3 * (q - r) + s - p)));
   });
   const w = v - 0.5;
@@ -67,30 +30,30 @@ function point(pose, u, v) {
 
 const vertex = `
 attribute vec2 uv;
-attribute vec3 a,b,ta,tb,sa,sb;
-uniform vec4 mixPose;
+attribute vec3 surface,along,across;
+uniform mat3 view;
 uniform vec2 scale, offset, gaze;
-uniform float clock, split;
+uniform float clock;
 varying vec2 st;
 varying vec3 pos, tangent, span;
 void main(){
   st = uv;
-  vec3 p=mix(a,b,mixPose.y);
-  tangent=mix(ta,tb,mixPose.y);
-  span=mix(sa,sb,mixPose.y);
+  vec3 p=surface;
+  tangent=along;
+  span=across;
   float t = uv.x*6.283;
-  float panel = floor(uv.y*4.)-1.5;
-  p.xy += split*panel*vec2(.043*sin(t-1.), .057*cos(t+.6));
   p.x += .028*sin(t*1.9+clock)*sin(t*.5);
   p.y += .017*cos(t*1.35+clock*.77+uv.y*1.4);
   p.z += .036*cos(t*2.5+uv.y*4.+clock);
-  tangent.xy += split*panel*6.283*vec2(.043*cos(t-1.),-.057*sin(t+.6));
   tangent.x += .028*6.283*(1.9*cos(t*1.9+clock)*sin(t*.5)+.5*sin(t*1.9+clock)*cos(t*.5));
   tangent.y -= .017*6.283*1.35*sin(t*1.35+clock*.77+uv.y*1.4);
   span.y -= .017*1.4*sin(t*1.35+clock*.77+uv.y*1.4);
   float wave = .036*sin(t*2.5+uv.y*4.+clock);
   tangent.z -= wave*6.283*2.5;
   span.z -= wave*4.;
+  p=view*p;
+  tangent=view*tangent;
+  span=view*span;
   p.xy += p.z*gaze;
   tangent.xy += tangent.z*gaze;
   span.xy += span.z*gaze;
@@ -159,8 +122,10 @@ export function makeHorizon(canvas) {
     stride = 2;
   const mesh = [],
     indices = [];
-  const frames = poses.map(() => []);
+  const geometry = [];
   const derivative = (a, b) => a.map((v, i) => (v - b[i]) * 5000);
+  // Keep the opening glass cut into the original four banks of fins.
+  // All four now share a rigid transform for the entire journey.
   for (let s = 0; s < 4; s++) {
     for (let i = 0; i <= rows; i++)
       for (let j = 0; j <= cols; j++) {
@@ -168,14 +133,11 @@ export function makeHorizon(canvas) {
           v = (s + j / cols) / 4;
         const k = mesh.length / stride;
         mesh.push(u, v - (j === cols ? 0.000001 : 0));
-        poses.forEach((shape, n) => {
-          const pt = (i, j) => point(shape, Math.max(0, Math.min(1, i)), j);
-          frames[n].push(
-            ...pt(u, v),
-            ...derivative(pt(u + 0.0001, v), pt(u - 0.0001, v)),
-            ...derivative(pt(u, v + 0.0001), pt(u, v - 0.0001)),
-          );
-        });
+        geometry.push(
+          ...point(u, v),
+          ...derivative(point(u + 0.0001, v), point(u - 0.0001, v)),
+          ...derivative(point(u, v + 0.0001), point(u, v - 0.0001)),
+        );
         if (i < rows && j < cols) indices.push(k, k + 1, k + 1 + cols, k + 1, k + 2 + cols, k + 1 + cols);
       }
   }
@@ -187,25 +149,31 @@ export function makeHorizon(canvas) {
   };
   buffer(gl.ARRAY_BUFFER, new Float32Array(mesh));
   buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices));
-  const locations = new Map(
-    ['uv', 'a', 'b', 'ta', 'tb', 'sa', 'sb'].map((name) => [name, gl.getAttribLocation(program, name)]),
-  );
   const attr = (name, size, stride, offset) => {
-    const loc = locations.get(name);
+    const loc = gl.getAttribLocation(program, name);
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, offset * 4);
   };
   attr('uv', 2, 2, 0);
-  const geometry = frames.map((values) => buffer(gl.ARRAY_BUFFER, new Float32Array(values)));
-  let bound = -1;
+  buffer(gl.ARRAY_BUFFER, new Float32Array(geometry));
+  attr('surface', 3, 9, 0);
+  attr('along', 3, 9, 3);
+  attr('across', 3, 9, 6);
   gl.enable(gl.DEPTH_TEST);
   const uniform = (name) => gl.getUniformLocation(program, name);
   const clock = uniform('clock'),
     gaze = uniform('gaze'),
     offset = uniform('offset');
   const scale = uniform('scale'),
-    mixPose = uniform('mixPose'),
-    split = uniform('split');
+    view = uniform('view');
+  const rotation = new Float32Array(9);
+  // Orbit around the diagonal running from the lower left to the upper
+  // right. Transform both surface derivatives so reflections follow the turn.
+  const axis = [0.66, 0.72, -0.32];
+  const length = Math.hypot(...axis);
+  const [a, b, c] = axis.map((value) => value / length);
+  let sx, sy, mobile, previousPosition;
+
   function resize() {
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
@@ -215,28 +183,43 @@ export function makeHorizon(canvas) {
       canvas.height = Math.round(height * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
-    const mobile = width <= 760 && height > width;
+    mobile = width <= 760 && height > width;
     const unit = mobile ? Math.min(width * 1.4, height * 0.74) : Math.min(width * 0.68, height * 1.15);
-    gl.uniform2f(scale, (2 * unit) / width, (2 * unit) / height);
-    gl.uniform2f(offset, mobile ? 0.18 : 0.485, mobile ? -0.61 : -0.06);
+    sx = (2 * unit) / width;
+    sy = (2 * unit) / height;
+    previousPosition = undefined;
   }
   resize();
+
+  function camera(t) {
+    // A shallow push toward the glass, then back out at the last chapter.
+    const arc = Math.sin(Math.PI * t);
+    const zoom = 1 + 0.08 * arc;
+    const angle = -2.78 * t;
+    const cos = Math.cos(angle),
+      sin = Math.sin(angle),
+      k = 1 - cos;
+    // Rodrigues rotation in WebGL column-major order.
+    rotation[0] = cos + a * a * k;
+    rotation[1] = b * a * k + c * sin;
+    rotation[2] = c * a * k - b * sin;
+    rotation[3] = a * b * k - c * sin;
+    rotation[4] = cos + b * b * k;
+    rotation[5] = c * b * k + a * sin;
+    rotation[6] = a * c * k + b * sin;
+    rotation[7] = b * c * k - a * sin;
+    rotation[8] = cos + c * c * k;
+    gl.uniformMatrix3fv(view, false, rotation);
+    gl.uniform2f(scale, sx * zoom, sy * zoom);
+    if (mobile) gl.uniform2f(offset, 0.18 - 0.13 * arc, -0.61 - 0.05 * arc);
+    else gl.uniform2f(offset, 0.485 + 0.035 * arc + 0.095 * t, -0.06 - 0.065 * t);
+  }
+
   function draw(position, time, x, y) {
-    const base = Math.min(2, Math.floor(position));
-    if (base !== bound) {
-      for (let k = 0; k < 2; k++) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, geometry[base + k]);
-        const suffix = k ? 'b' : 'a';
-        attr(suffix, 3, 9, 0);
-        attr('t' + suffix, 3, 9, 3);
-        attr('s' + suffix, 3, 9, 6);
-      }
-      bound = base;
+    if (position !== previousPosition) {
+      camera(position);
+      previousPosition = position;
     }
-    gl.uniform4f(mixPose, 0, position - base, 0, 0);
-    const open = Math.max(0, 1 - Math.abs(1 - position));
-    const close = Math.max(0, 1 - Math.abs(2 - position));
-    gl.uniform1f(split, open + close * 0.52);
     gl.uniform1f(clock, time);
     gl.uniform2f(gaze, x * 0.13, y * 0.1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
