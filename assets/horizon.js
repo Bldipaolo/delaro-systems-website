@@ -187,8 +187,11 @@ export function makeHorizon(canvas) {
   };
   buffer(gl.ARRAY_BUFFER, new Float32Array(mesh));
   buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices));
+  const locations = new Map(
+    ['uv', 'a', 'b', 'ta', 'tb', 'sa', 'sb'].map((name) => [name, gl.getAttribLocation(program, name)]),
+  );
   const attr = (name, size, stride, offset) => {
-    const loc = gl.getAttribLocation(program, name);
+    const loc = locations.get(name);
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, offset * 4);
   };
@@ -203,7 +206,7 @@ export function makeHorizon(canvas) {
   const scale = uniform('scale'),
     mixPose = uniform('mixPose'),
     split = uniform('split');
-  return (position, time, x, y) => {
+  function resize() {
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (width * height)));
@@ -214,7 +217,11 @@ export function makeHorizon(canvas) {
     }
     const mobile = width <= 760 && height > width;
     const unit = mobile ? Math.min(width * 1.4, height * 0.74) : Math.min(width * 0.68, height * 1.15);
-    const weights = poses.map((_, i) => Math.max(0, 1 - Math.abs(i - position)));
+    gl.uniform2f(scale, (2 * unit) / width, (2 * unit) / height);
+    gl.uniform2f(offset, mobile ? 0.18 : 0.485, mobile ? -0.61 : -0.06);
+  }
+  resize();
+  function draw(position, time, x, y) {
     const base = Math.min(2, Math.floor(position));
     if (base !== bound) {
       for (let k = 0; k < 2; k++) {
@@ -227,12 +234,14 @@ export function makeHorizon(canvas) {
       bound = base;
     }
     gl.uniform4f(mixPose, 0, position - base, 0, 0);
-    gl.uniform1f(split, weights[1] + weights[2] * 0.52);
+    const open = Math.max(0, 1 - Math.abs(1 - position));
+    const close = Math.max(0, 1 - Math.abs(2 - position));
+    gl.uniform1f(split, open + close * 0.52);
     gl.uniform1f(clock, time);
     gl.uniform2f(gaze, x * 0.13, y * 0.1);
-    gl.uniform2f(scale, (2 * unit) / width, (2 * unit) / height);
-    gl.uniform2f(offset, mobile ? 0.18 : 0.485, mobile ? -0.61 : -0.06);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-  };
+  }
+  draw.resize = resize;
+  return draw;
 }

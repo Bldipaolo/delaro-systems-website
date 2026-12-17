@@ -339,6 +339,7 @@ header.scrolled {
   padding: calc(var(--nav) + 44px) 0 122px;
 }
 .chapter .copy {
+  position: relative;
   width: 62%;
   will-change: opacity, transform;
 }
@@ -424,7 +425,16 @@ header.scrolled {
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
+.tracker nav {
+  --rail: 72px;
+  --gap: 14px;
+  padding-right: calc(var(--rail) + var(--gap));
+}
 .tracker nav a {
+  position: relative;
+  transition:
+    transform 320ms var(--out),
+    color 180ms;
   height: 44px;
   padding: 0 9px;
   color: #b2c2ca;
@@ -432,16 +442,27 @@ header.scrolled {
 .tracker nav a[aria-current] {
   color: var(--sea);
 }
+.tracker a[aria-current] ~ a {
+  transform: translateX(calc(var(--rail) + var(--gap)));
+}
 .tracker i {
-  overflow: hidden;
-  display: block;
-  width: 0;
+  position: absolute;
+  left: calc(100% - 9px + var(--gap));
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    opacity 120ms,
+    transform 220ms var(--out);
+  width: var(--rail);
   height: 1px;
   background: #a4bfc350;
 }
 .tracker a[aria-current] i {
-  width: 72px;
-  margin-left: 14px;
+  transform: scaleX(1);
+  opacity: 1;
+  transition-delay: 90ms;
 }
 .tracker i:after {
   content: '';
@@ -951,9 +972,9 @@ footer {
   .tracker nav a {
     padding: 0 8px;
   }
-  .tracker a[aria-current] i {
-    width: 42px;
-    margin-left: 9px;
+  .tracker nav {
+    --rail: 42px;
+    --gap: 9px;
   }
 }
 @media (max-width: 540px) {

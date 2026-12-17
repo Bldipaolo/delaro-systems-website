@@ -35,72 +35,140 @@ function chapterMotion() {
   const pause = story.querySelector('.pause');
   const stage = story.querySelector('.stage');
   const canvas = stage.querySelector('canvas');
-  let draw,
-    previous = 0,
+  const smooth = (t) => t * t * (3 - 2 * t);
+  let draw, layout, total, viewport;
+  let previous = 0,
     seconds = 0,
-    step = 0,
-    lastY = -1,
     frame = 0,
-    active = -1;
+    active = -1,
+    paused = false;
   let mouseX = 0,
     mouseY = 0,
     x = 0,
     y = 0;
-  let height,
-    total,
-    paused = false;
+  let lastY,
+    textY,
+    ribbonY,
+    dirty = true;
+
   const refresh = () => {
     if (!frame) frame = requestAnimationFrame(render);
   };
   function resize() {
-    height = chapters[0].getBoundingClientRect().height;
-    total = story.offsetHeight;
-    lastY = -1;
+    viewport = innerHeight;
+    const storyHeight = story.offsetHeight;
+    if (total !== storyHeight) lastY = undefined;
+    total = storyHeight;
+    const top = header.offsetHeight;
+    const controlTop = controls.offsetTop || viewport;
+    const portrait = innerWidth <= 760 && viewport > innerWidth;
+    layout = chapters.map((chapter) => {
+      const copy = chapter.querySelector('.copy');
+      const height = chapter.offsetHeight;
+      const start = chapter.offsetTop;
+      const copyTop = copy.offsetTop - start;
+      // In portrait the glass occupies the lower third. Let the heading
+      // clear it first, keeping every line fully visible when settled.
+      const bottom = portrait
+        ? Math.min(controlTop, Math.max(viewport * 0.68, copyTop + copy.offsetHeight + 48))
+        : controlTop;
+      const parts = [...copy.children].map((el) => {
+        const edge = copyTop + el.offsetTop;
+        return { el, above: edge - top, below: bottom - edge - el.offsetHeight };
+      });
+      return { copy, parts, height, start };
+    });
+    if (!paused) draw?.resize();
+    dirty = true;
     refresh();
   }
+
+  function updateChapters(scroll, animate) {
+    for (const { copy, parts, height, start } of layout) {
+      if (!animate || height > viewport + 2) {
+        copy.style.transform = copy.style.opacity = '';
+        for (const { el } of parts) el.style.opacity = el.style.pointerEvents = '';
+        continue;
+      }
+      // The browser handles page movement. Only the artwork and the copy
+      // ease into place, with the last chapter yielding to the native footer.
+      const distance = textY - start;
+      const fade = smooth(clamp((Math.abs(distance) / height - 0.16) / 0.63));
+      if (fade === 1 && copy.style.opacity === '0') continue;
+      const travel = distance * 0.62;
+      copy.style.opacity = 1 - fade;
+      copy.style.transform = 'translate3d(0,' + (scroll - start - travel) + 'px,0)';
+      for (const { el, above, below } of parts) {
+        const room = travel > 0 ? above : below;
+        const alpha =
+          room <= 0 ? 1 : smooth(clamp((room - Math.abs(travel)) / Math.min(room, height * 0.125)));
+        el.style.opacity = alpha;
+        el.style.pointerEvents = alpha * (1 - fade) < 0.05 ? 'none' : '';
+      }
+    }
+    const at = progress(textY);
+    const idx = Math.round(at);
+    if (idx !== active) {
+      active = idx;
+      links.forEach((link, i) => {
+        if (idx === i) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+      next.href = links[idx + 1]?.hash || '#connect';
+      next.setAttribute(
+        'aria-label',
+        links[idx + 1] ? 'Scroll to ' + links[idx + 1].ariaLabel : 'Scroll to contact',
+      );
+    }
+    links[idx].style.setProperty('--fill', 0.2 + 0.8 * clamp(at - idx + 0.5));
+    const exit = smooth(clamp((scroll + viewport - total) / (viewport * 0.14)));
+    controls.style.visibility = exit === 1 ? 'hidden' : '';
+    controls.style.opacity = 1 - exit;
+    header.classList.toggle('past', scroll > total - viewport + 24);
+  }
+
+  function progress(scroll) {
+    let i = layout.length - 1;
+    while (i > 0 && scroll < layout[i].start) i--;
+    return i + clamp((scroll - layout[i].start) / layout[i].height, layout.length - 1 - i);
+  }
+
   function render(now) {
     frame = 0;
     if (document.hidden) return;
-    if (lastY !== scrollY) {
-      lastY = scrollY;
-      const at = clamp(lastY / height, chapters.length - 1);
-      const idx = Math.round(at);
-      const rest = at - Math.floor(at);
-      step = Math.floor(at) + rest * rest * (3 - 2 * rest);
-      header.classList.toggle('past', scrollY > total - innerHeight + 24);
-      chapters.forEach((chapter, i) => {
-        const delta = lastY / height - i;
-        const copy = chapter.firstElementChild;
-        const fade = clamp((Math.abs(delta) - 0.12) / 0.57);
-        const animated = !reduceMotion.matches && height <= innerHeight + 2 && !paused;
-        copy.style.opacity = animated ? 1 - fade * fade : '';
-        copy.style.transform = animated ? 'translateY(' + delta * height * 0.27 + 'px)' : '';
-      });
-      if (idx !== active) {
-        active = idx;
-        links.forEach((link, i) => {
-          if (idx === i) link.setAttribute('aria-current', 'step');
-          else link.removeAttribute('aria-current');
-        });
-        next.href = links[idx + 1]?.hash || '#connect';
-        next.setAttribute(
-          'aria-label',
-          links[idx + 1] ? 'Scroll to ' + links[idx + 1].ariaLabel : 'Scroll to contact',
-        );
-      }
-      links[idx].style.setProperty('--fill', 0.2 + 0.8 * clamp(at - idx + 0.5));
-      const exit = clamp((scrollY + innerHeight - total) / (innerHeight * 0.14));
-      controls.style.visibility = exit === 1 ? 'hidden' : '';
-      controls.style.opacity = 1 - exit;
-    }
-    if (!draw || reduceMotion.matches || paused || scrollY >= total) return;
+    const scroll = Math.max(0, scrollY);
     const dt = Math.min(now - previous, 50);
     previous = now;
+    const lastText = textY;
+    const animate = !reduceMotion.matches && !paused;
+    // Two short, time-based filters absorb discrete wheel ticks. Accelerate
+    // on long swipes and settle exactly at rest, including on high-Hz screens.
+    if (!animate || lastY == null || scroll >= total || lastY >= total) {
+      textY = ribbonY = scroll;
+    } else {
+      const speed = 1 + clamp(Math.abs(scroll - ribbonY) / viewport, 1.5);
+      textY += (scroll - textY) * (1 - Math.exp((-dt * speed) / 39));
+      ribbonY += (textY - ribbonY) * (1 - Math.exp((-dt * speed) / 58));
+      if (Math.abs(textY - scroll) < 0.05) textY = scroll;
+      if (textY === scroll && Math.abs(ribbonY - scroll) < 0.05) ribbonY = scroll;
+    }
+    if (dirty || scroll !== lastY || lastText !== textY) {
+      dirty = false;
+      updateChapters(scroll, animate);
+      lastY = scroll;
+    }
+    if (!draw || !animate || scroll >= total) {
+      if (textY !== scroll) refresh();
+      return;
+    }
+    const at = progress(ribbonY);
+    const base = Math.floor(at);
+    const step = base + smooth(at - base);
     seconds += dt * 0.00038;
     x += (mouseX - x) * (1 - Math.exp(-dt / 230));
     y += (mouseY - y) * (1 - Math.exp(-dt / 230));
     draw(step, seconds, x, y);
-    stage.classList.add('live');
+    if (!stage.classList.contains('live')) stage.classList.add('live');
     refresh();
   }
   function loadArt() {
@@ -147,15 +215,21 @@ function chapterMotion() {
     if (!draw) loadArt();
     else stage.classList.toggle('live', !reduceMotion.matches);
   });
-  new ResizeObserver(resize).observe(story);
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(story);
+  sizes.observe(canvas);
+  for (const chapter of chapters) sizes.observe(chapter.querySelector('.copy'));
   addEventListener('resize', resize);
   addEventListener('scroll', refresh, { passive: true });
   document.addEventListener('visibilitychange', refresh);
 
   document.addEventListener('focusin', (e) => {
     const chapter = e.target.closest('.chapter');
-    if (chapter && e.target.matches(':focus-visible'))
+    if (chapter && e.target.matches(':focus-visible')) {
       chapter.scrollIntoView({ block: 'start', behavior: 'instant' });
+      lastY = undefined;
+      refresh();
+    }
   });
   resize();
   loadArt();
