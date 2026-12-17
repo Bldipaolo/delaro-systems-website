@@ -29,8 +29,10 @@ function point(u, v) {
 }
 
 const vertex = `
-attribute vec2 uv;
-attribute vec3 surface,along,across;
+attribute vec2 uv, tile, timing;
+attribute vec3 surface, along, across, pivot, drift;
+uniform float journey;
+varying vec3 cut;
 uniform mat3 view;
 uniform vec2 scale, offset, gaze;
 uniform float clock;
@@ -38,6 +40,10 @@ varying vec2 st;
 varying vec3 pos, tangent, span;
 void main(){
   st = uv;
+  // Use scroll position alone so reversing always retraces the same path.
+  float phase = journey - timing.x;
+  float spread = smoothstep(.015,.34,phase) * (1.-smoothstep(.47,.795,phase));
+  cut=vec3(tile,spread);
   vec3 p=surface;
   tangent=along;
   span=across;
@@ -51,6 +57,17 @@ void main(){
   float wave = .036*sin(t*2.5+uv.y*4.+clock);
   tangent.z -= wave*6.283*2.5;
   span.z -= wave*4.;
+  if (spread > 0.) {
+    // Turn each cut around its own center, including its lighting frame.
+    float angle = spread*timing.y;
+    float c=cos(angle),s=sin(angle);
+    mat2 tilt=mat2(c,s,-s,c);
+    p-=pivot;
+    p.xz=tilt*p.xz;
+    tangent.xz=tilt*tangent.xz;
+    span.xz=tilt*span.xz;
+    p=pivot+p*(1.-.235*spread)+drift*spread;
+  }
   p=view*p;
   tangent=view*tangent;
   span=view*span;
@@ -63,6 +80,7 @@ void main(){
 
 const fragment = `#extension GL_OES_standard_derivatives : enable
 precision highp float;
+varying vec3 cut;
 varying vec2 st;
 varying vec3 pos, tangent, span;
 uniform float clock;
@@ -96,6 +114,10 @@ void main(){
   col+=mix(mint,silk,light*.75)*(glint*(1.-du*.86)*fine+edge*.56)*(.095+illum*1.03+.17*shade);
   col+=vec3(.01,.05,.077)*(.4+cos(f)*.35);
   col=mix(vec3(.028,.067,.097),col,(.17+.83*tail)*(.82+.18*sin(f*.51)));
+  // A thin reflection on exposed edges disappears when they close.
+  vec2 border=min(cut.xy,1.-cut.xy)/max(fwidth(cut.xy),vec2(.0001));
+  float bevel=1.-smoothstep(0.,1.3,min(border.x,border.y));
+  col+=cut.z*bevel*mint*(.4+.52*illum);
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -117,29 +139,47 @@ export function makeHorizon(canvas) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const rows = 180,
-    cols = 14,
-    stride = 2;
+  const bands = 4,
+    tiles = 18,
+    rows = 10,
+    cols = 14;
   const mesh = [],
-    indices = [];
-  const geometry = [];
+    indices = [],
+    geometry = [];
   const derivative = (a, b) => a.map((v, i) => (v - b[i]) * 5000);
-  // Keep the opening glass cut into the original four banks of fins.
-  // All four now share a rigid transform for the entire journey.
-  for (let s = 0; s < 4; s++) {
-    for (let i = 0; i <= rows; i++)
-      for (let j = 0; j <= cols; j++) {
-        const u = i / rows,
-          v = (s + j / cols) / 4;
-        const k = mesh.length / stride;
-        mesh.push(u, v - (j === cols ? 0.000001 : 0));
-        geometry.push(
-          ...point(u, v),
-          ...derivative(point(u + 0.0001, v), point(u - 0.0001, v)),
-          ...derivative(point(u, v + 0.0001), point(u, v - 0.0001)),
-        );
-        if (i < rows && j < cols) indices.push(k, k + 1, k + 1 + cols, k + 1, k + 2 + cols, k + 1 + cols);
-      }
+  function sample(u, v) {
+    geometry.push(
+      ...point(u, v),
+      ...derivative(point(u + 0.0001, v), point(u - 0.0001, v)),
+      ...derivative(point(u, v + 0.0001), point(u, v - 0.0001)),
+    );
+  }
+
+  // Duplicate boundary vertices so every piece can move independently.
+  // Keep the original 180 x 56 cells and render them in one draw call.
+  for (let band = 0; band < bands; band++) {
+    for (let section = 0; section < tiles; section++) {
+      const centerU = (section + 0.5) / tiles;
+      const centerV = (band + 0.5) / bands;
+      const pivot = point(centerU, centerV);
+      // Fan out from the spine. A fixed phase keeps the pieces in order
+      // while varying their depth and the angle at which they catch light.
+      const center = point(centerU, 0.5);
+      const phase = section * 1.71 + band * 1.19;
+      const drift = pivot.map((value, k) => (value - center[k]) * 0.57 + Math.sin(phase + k * 1.94) * 0.021);
+      const delay = 0.11 * (1 - centerU) + 0.028 * band;
+      const tilt = 0.255 * Math.sin(phase);
+      for (let i = 0; i <= rows; i++)
+        for (let j = 0; j <= cols; j++) {
+          const u = (section * rows + i) / (tiles * rows),
+            v = (band + j / cols) / bands;
+          const k = mesh.length / 4;
+          mesh.push(u, v - (j === cols ? 0.000001 : 0), i / rows, j / cols);
+          sample(u, v);
+          geometry.push(...pivot, ...drift, delay, tilt);
+          if (i < rows && j < cols) indices.push(k, k + 1, k + 1 + cols, k + 1, k + 2 + cols, k + 1 + cols);
+        }
+    }
   }
   const buffer = (type, values) => {
     const handle = gl.createBuffer();
@@ -154,13 +194,19 @@ export function makeHorizon(canvas) {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, offset * 4);
   };
-  attr('uv', 2, 2, 0);
+  attr('uv', 2, 4, 0);
+  attr('tile', 2, 4, 2);
   buffer(gl.ARRAY_BUFFER, new Float32Array(geometry));
-  attr('surface', 3, 9, 0);
-  attr('along', 3, 9, 3);
-  attr('across', 3, 9, 6);
+  const stride = 17;
+  attr('surface', 3, stride, 0);
+  attr('along', 3, stride, 3);
+  attr('across', 3, stride, 6);
+  attr('pivot', 3, stride, 9);
+  attr('drift', 3, stride, 12);
+  attr('timing', 2, stride, 15);
   gl.enable(gl.DEPTH_TEST);
   const uniform = (name) => gl.getUniformLocation(program, name);
+  const journey = uniform('journey');
   const clock = uniform('clock'),
     gaze = uniform('gaze'),
     offset = uniform('offset');
@@ -209,6 +255,7 @@ export function makeHorizon(canvas) {
     rotation[6] = a * c * k + b * sin;
     rotation[7] = b * c * k - a * sin;
     rotation[8] = cos + c * c * k;
+    gl.uniform1f(journey, t);
     gl.uniformMatrix3fv(view, false, rotation);
     gl.uniform2f(scale, sx * zoom, sy * zoom);
     if (mobile) gl.uniform2f(offset, 0.18 - 0.13 * arc, -0.61 - 0.05 * arc);

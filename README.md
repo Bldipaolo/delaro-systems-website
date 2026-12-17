@@ -68,6 +68,6 @@ The Company page draws an original fingerprint from mathematical curves in `asse
 
 ## Homepage motion
 
-The homepage uses one continuous WebGL ribbon in `assets/horizon.js`. Native scroll moves the camera around the ribbon across all four chapters. The bottom navigation links to each chapter. Use Pause to freeze the artwork. Reduced motion, Save-Data, and missing WebGL use local WebP stills. Inter and Manrope are served locally with licenses in `assets/fonts/`.
+Native scroll moves the camera around the WebGL ribbon in `assets/horizon.js`. Its four bands separate into curved glass pieces through the middle chapters and reassemble by Measure. Scrolling back retraces the same path. The bottom navigation links to each chapter. Use Pause to freeze the artwork. Reduced motion, Save-Data, and missing WebGL use local WebP stills. Inter and Manrope are served locally with licenses in `assets/fonts/`.
 
 Test both slow scrolling and fast direction changes across all four chapters. The text should settle just ahead of the glass, with no bounce. Check the chapter links, pause and resume, keyboard navigation, the mobile menu and reduced motion.
