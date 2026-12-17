@@ -56,7 +56,11 @@ The in-function throttle is defense in depth; serverless instances do not share 
 
 ## Public guides
 
-The four information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. The expanded ribbon moves at rest until paused or collapsed. Check the pause button with Space and Enter, and verify that reduced motion opens with a static compact ribbon. On Approach, scroll through each question, example and takeaway. Check that they reveal once, remain visible on the way back, and are readable without JavaScript or with reduced motion enabled. Capabilities, Work, and Company use `assets/guide.js`. The homepage has its own animation. Capabilities and Work use link fragments so a visitor can share a specific topic or example. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics. Try an exception in each of the three exercises, then reset the sample.
+The four information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. The expanded ribbon moves at rest until paused or collapsed. Check the pause button with Space and Enter, and verify that reduced motion opens with a static compact ribbon. On Approach, scroll through each question, example and takeaway. Check that they reveal once, remain visible on the way back, and are readable without JavaScript or with reduced motion enabled. Capabilities, Work, and Company use `assets/guide.js`. The homepage has its own animation.
+
+On Capabilities, `assets/capabilities.js` draws a small animated example for the active tab. Hover the selected label or canvas, use the arrow keys or press the illustration on touch screens. Move across the reporting chart to inspect the illustrative series. No client records or measured values are used. Test pause and resume, tab changes, scrolling the study out of view and reduced motion.
+
+Capabilities and Work use link fragments so a visitor can share a specific topic or example. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics. Try an exception in each of the three exercises, then reset the sample.
 
 ## Homepage motion
 

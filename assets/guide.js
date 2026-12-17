@@ -1,66 +1,5 @@
 /* The public guides use native links until their interactive controls are ready. */
 (() => {
-  // Six small studies of the same surface, cut into separate glass sections.
-  function renderShape(container) {
-    const index = Number(container.dataset.shape);
-    const ns = 'http://www.w3.org/2000/svg';
-    function add(parent, name, attrs) {
-      const node = document.createElementNS(ns, name);
-      for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
-      parent.append(node);
-      return node;
-    }
-    const svg = add(container, 'svg', { viewBox: '0 0 220 160' });
-    const gradient = add(svg, 'linearGradient', {
-      id: 'rim' + index,
-      x1: '0%',
-      x2: '100%',
-      y1: '0%',
-      y2: '45%',
-    });
-    ['#326d7b', '#95f6de', '#3ca695', '#b5fffc'].forEach((color, i) =>
-      add(gradient, 'stop', { offset: i / 3, 'stop-color': color }),
-    );
-    const count = 19;
-    for (let i = 0; i <= count; i++) {
-      const row = add(svg, 'g', { style: '--i:' + i });
-      const f = i / count;
-      const t = f - 0.5;
-      const path = [];
-      for (let j = 0; j <= 128; j++) {
-        const u = (j / 128) * 2 * Math.PI;
-        const angle = [t * 1.15, 0, t * 2.05, 0, 0, 0][index];
-        const exponent = [0.29, 0.19, 0.42, 1, 0.25, 0.42][index];
-        const curve = (n) => Math.sign(n) * Math.pow(Math.abs(n), exponent);
-        const span = [1, 1, 0.92, Math.sqrt(1 - 3.94 * t * t), 1, 0.76 + 0.32 * f][index];
-        const x = curve(Math.sin(u)) * 54 * span;
-        const y = curve(Math.cos(u)) * 48 * span;
-        const dx = Math.cos(angle) * x - Math.sin(angle) * y;
-        const dy = Math.sin(angle) * x + Math.cos(angle) * y;
-        const rise = [
-          0,
-          Math.floor(i / 7) * 10 - 10,
-          0,
-          0,
-          Math.floor(i / 5) * 7 - 10,
-          10 * Math.sin(4 * f + dx / 26),
-        ][index];
-        const offset = index === 4 ? Math.floor(i / 5) * 10 - 15 : 0;
-        const height = [64, 48, 69, 110, 45, 62][index];
-        const X = 110 + (dx - dy) * 0.81 + offset;
-        const Y = 80 + (dx + dy) * 0.38 - height * t - rise;
-        path.push((j ? 'L' : 'M') + X.toFixed(1) + ' ' + Y.toFixed(1));
-      }
-      add(row, 'path', {
-        d: path.join('') + 'Z',
-        fill: '#10333e',
-        'fill-opacity': 0.68,
-        stroke: 'url(#rim' + index + ')',
-        'stroke-width': i === count ? 1.55 : 1.05,
-      });
-    }
-  }
-
   function initSelector(root) {
     const list = root.querySelector('.choices');
     const links = [...list.querySelectorAll('a')];
@@ -86,9 +25,8 @@
         link.tabIndex = selected ? 0 : -1;
         panels[i].hidden = !selected;
       });
-      const art = panels[active].querySelector('.sculpt:empty');
-      if (art) renderShape(art);
       if (select) select.selectedIndex = active;
+      if (explorer) root.dispatchEvent(new Event('capabilitychange'));
       const hash = links[active].hash;
       if (write && hash !== location.hash) history.pushState(null, '', hash);
     }
