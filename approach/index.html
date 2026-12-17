@@ -41,7 +41,7 @@
 <main id="main">
 <section class="wrap split-title">
 <h1>Our <em>approach.</em></h1>
-  <p class="lead">How do you decide what’s worth changing? Follow one invoice through the four stages of a Delaro engagement.</p>
+  <p class="lead">Follow a late invoice through four stages to see how we decide what to change and how to tell if it worked.</p>
 </section>
 <div class="guide">
 <nav class="rail river" aria-label="Engagement stages">
@@ -62,151 +62,44 @@
 </div>
 </nav>
 <div class="steps wrap">
-  <svg class="plate-defs" aria-hidden="true" width="0" height="0">
-    <defs>
-      <linearGradient id="trace-light">
-        <stop stop-color="#59b6b0" stop-opacity=".85"/>
-        <stop offset=".42" stop-color="#70f5de"/>
-        <stop offset=".73" stop-color="#cafdf4"/>
-        <stop offset="1" stop-color="#41a6a3" stop-opacity=".83"/>
-      </linearGradient>
-      <linearGradient id="lens" x2=".85" y2="1">
-        <stop stop-color="#275457"/>
-        <stop offset=".45" stop-color="#102e38"/>
-        <stop offset="1" stop-color="#0c1d29"/>
-      </linearGradient>
-      <pattern id="ticks" width="10" height="14" patternUnits="userSpaceOnUse">
-        <path d="M0 0v14" stroke="#6eacb0" stroke-width="2"/>
-      </pattern>
-      <pattern id="registration" width="20" height="20" patternUnits="userSpaceOnUse">
-        <circle cx="10" cy="10" r=".95" fill="#8cc2c4" opacity=".29"/>
-      </pattern>
-      <radialGradient id="plate-fade">
-        <stop offset=".48" stop-color="white"/>
-        <stop offset="1" stop-color="white" stop-opacity="0"/>
-      </radialGradient>
-      <mask id="soft-edge"><rect width="540" height="240" fill="url(#plate-fade)"/></mask>
-      <g id="drawing-plane">
-        <rect width="540" height="240" fill="url(#registration)" mask="url(#soft-edge)"/>
-        <path d="M6 18h12m-6-6v12M522 18h12m-6-6v12M6 222h12m-6-6v12M522 222h12m-6-6v12" stroke="#486771"/>
-      </g>
-      <g id="joint">
-        <circle r="8" stroke="#629e9f" fill="#0e202c"/>
-        <circle r="3" fill="#9dd9d6"/>
-      </g>
-      <g id="hub">
-        <circle r="44" fill="none" stroke="#4e9d93" opacity=".45" stroke-dasharray="1 4"/>
-        <circle r="35" stroke="url(#trace-light)" fill="url(#lens)"/>
-      </g>
-      <g id="sheet">
-        <path d="M-10-14H3l8 8v20h-21zM2-14v9h9M-5 1h10M-5 7h7"/>
-      </g>
-      <path id="arrowhead" stroke="#9bf2e6" stroke-width="2" d="M-6-6 0 0-6 6"/>
-    </defs>
-  </svg>
-
   <article id="map" aria-labelledby="title-map">
-    <div class="stage-intro">
-      <h2 id="title-map">Where does <em>work stall?</em></h2>
-      <p>We retrace a late invoice with the people who handled it. In this example, a missing order number sends the invoice back to the buyer, holding up approval.</p>
+    <h2 id="title-map"><span>Where does</span> <em>work stall?</em></h2>
+    <div class="account">
+      <p class="scene">An invoice arrives without an order number. By the time anyone notices, it’s been waiting for approval for days.</p>
+      <p>We retrace the invoice with the people who handled it. Where did the buyer have to step in? Who knew the invoice was on hold?</p>
+      <p class="decision"><strong>You bring</strong> one routine invoice and one that got stuck.</p>
+      <p class="outcome"><strong>You leave with</strong> a process map showing who owns each step, which records they use and where work waits.</p>
     </div>
-    <svg class="plate" viewBox="0 0 540 240" role="img" aria-label="An invoice moves from intake to review and approval. Missing details send it back to the buyer.">
-      <use href="#drawing-plane"/>
-      <g class="lines">
-        <path d="M12 98H528"/>
-        <path d="M270 98C235 98 215 73 168 73S104 98 66 98M270 98C225 98 211 119 165 119S106 98 66 98M270 98C345 98 355 70 407 84L474 98M270 98C336 98 403 133 474 98" opacity=".44"/>
-        <path d="M66 98H474M270 130V155Q270 186 239 186H97Q66 186 66 155V108" class="lit"/>
-        <use href="#arrowhead" x="429" y="98"/>
-        <use href="#arrowhead" x="220" y="98"/>
-        <use href="#arrowhead" transform="translate(66 118) rotate(-90)"/>
-      </g>
-      <use href="#joint" x="66" y="98"/>
-      <use href="#hub" x="270" y="98"/>
-      <use href="#joint" x="474" y="98"/>
-      <use href="#sheet" class="symbol-line" x="270" y="98"/>
-      <text x="66" y="54">Intake</text><text x="270" y="36">Review</text><text x="474" y="54">Approval</text>
-      <text class="focus" x="168" y="216">Missing details</text>
-    </svg>
-    <dl>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="8" r="5"/><path d="M4 24c0-10 20-10 20 0"/></svg>Your role</dt><dd>Show us one routine invoice and one that got stuck.</dd></div>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><path d="M2 9l12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6"/></svg>What you get</dt><dd>A process map showing who owns each step, which records they use and where work waits.</dd></div>
-    </dl>
   </article>
 
   <article id="diagnose" aria-labelledby="title-diagnose">
-    <div class="stage-intro">
-      <h2 id="title-diagnose">What does the <em>delay cost?</em></h2>
-      <p>An invoice can wait for days and take minutes to fix. We separate the delay from the labor cost, check how often it happens and compare potential savings with the cost of a fix.</p>
+    <h2 id="title-diagnose"><span>What does the</span> <em>delay cost?</em></h2>
+    <div class="account">
+      <p class="scene">The invoice sat for days. Finding the missing number might take minutes.</p>
+      <p>We separate time spent waiting from time spent working. Then we check how often this happens and compare the potential savings with the cost of a fix.</p>
+      <p class="decision"><strong>You decide</strong> whether the numbers justify a pilot.</p>
+      <p class="outcome"><strong>You leave with</strong> a business case comparing options, costs and risks, including the assumptions behind each estimate.</p>
     </div>
-    <svg class="plate" viewBox="0 0 540 240" role="img" aria-label="The time between review and correction counts toward the delay. Only hands-on work counts toward labor cost.">
-      <use href="#drawing-plane"/>
-      <g class="lines">
-        <path d="M44 122H496M44 80V66H496V80M152 90V184M388 90V184" stroke-dasharray="3 4"/>
-        <path d="M44 90v65M496 90v65M44 122H152M388 122H496" class="lit"/>
-      </g>
-      <path fill="url(#ticks)" d="M44 100H152V114H44zM44 130H152V144H44zM388 100H496V114H388zM388 130H496V144H388z"/>
-      <use href="#hub" x="270" y="122"/>
-      <g class="symbol-line" transform="translate(270 122)"><circle r="15"/><path d="M0-9V1L7 5"/></g>
-      <use href="#joint" x="152" y="122"/><use href="#joint" x="388" y="122"/>
-      <text x="270" y="48">Total elapsed time</text>
-      <text x="98" y="198">Review</text><text class="focus" x="270" y="198">Waiting</text><text x="442" y="198">Correction</text>
-    </svg>
-    <dl>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="8" r="5"/><path d="M4 24c0-10 20-10 20 0"/></svg>Your role</dt><dd>Check the starting figures and decide whether to invest.</dd></div>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><path d="M2 9l12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6"/></svg>What you get</dt><dd>A business case comparing options, costs and risks, with the assumptions behind each estimate.</dd></div>
-    </dl>
   </article>
 
   <article id="build" aria-labelledby="title-build">
-    <div class="stage-intro">
-      <h2 id="title-build">How will the fix <em>hold up?</em></h2>
-      <p>Once you approve a pilot, we test a small change. Here, a check at intake flags missing order numbers for the buyer. We also test duplicate invoices and outages before rollout.</p>
+    <h2 id="title-build"><span>How will the fix</span> <em>hold up?</em></h2>
+    <div class="account">
+      <p class="scene">What if the buyer heard about the missing number the moment the invoice arrived?</p>
+      <p>With your approval, we test that check on a small scale. We try duplicate invoices and simulate an outage so your team knows when to take over.</p>
+      <p class="decision"><strong>You choose</strong> an owner, test exceptions with us and approve the rollout.</p>
+      <p class="outcome"><strong>You leave with</strong> a working process and instructions for handling exceptions or returning to the previous process.</p>
     </div>
-    <svg class="plate" viewBox="0 0 540 240" role="img" aria-label="A check at intake sends complete invoices to approval and flags incomplete ones for the buyer.">
-      <use href="#drawing-plane"/>
-      <g class="lines">
-        <path d="M40 120H180C284 120 250 52 358 52H508M180 120C284 120 250 188 358 188H508"/>
-        <path d="M180 120C294 120 260 35 358 52M180 120C277 120 263 70 358 52M180 120C294 120 260 205 358 188M180 120C277 120 263 170 358 188" opacity=".6"/>
-        <path d="M40 120H180C284 120 250 188 358 188H498" class="lit"/>
-        <use href="#arrowhead" x="463" y="52"/><use href="#arrowhead" x="463" y="188"/>
-      </g>
-      <use href="#joint" x="40" y="120"/><use href="#joint" x="498" y="52"/><use href="#joint" x="498" y="188"/>
-      <use href="#hub" x="180" y="120"/>
-      <path class="symbol-line" d="M180 103 197 120 180 137 163 120Z"/>
-      <text x="180" y="58">Order number?</text>
-      <text x="419" y="89">Send for approval</text><text class="focus" x="419" y="163">Ask the buyer</text>
-    </svg>
-    <dl>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="8" r="5"/><path d="M4 24c0-10 20-10 20 0"/></svg>Your role</dt><dd>Choose an owner, test exceptions with us and approve the rollout.</dd></div>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><path d="M2 9l12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6"/></svg>What you get</dt><dd>A working process with instructions for handling exceptions and reverting to the old process if needed.</dd></div>
-    </dl>
   </article>
 
   <article id="measure" aria-labelledby="title-measure">
-    <div class="stage-intro">
-      <h2 id="title-measure">Who saved time, <em>and who didn’t?</em></h2>
-      <p>We compare similar invoices before and after the change. If finance saves time but buyers spend longer fixing records, we count both sides before reporting a gain.</p>
+    <h2 id="title-measure"><span>Who saved time,</span> <em>and who didn’t?</em></h2>
+    <div class="account">
+      <p class="scene">Finance might spend less time chasing invoices. Did the buyer pick up the extra work?</p>
+      <p>We compare similar invoices before and after the change. We count the time both teams spent on each one before reporting a gain.</p>
+      <p class="decision"><strong>You review</strong> the records and decide what to keep or adjust.</p>
+      <p class="outcome"><strong>You leave with</strong> the starting point, target and observed result side by side, with any gaps in the evidence clearly marked.</p>
     </div>
-    <svg class="plate" viewBox="0 0 540 240" role="img" aria-label="Compare finance time and buyer time across two matching groups of invoices, before and after the change.">
-      <use href="#drawing-plane"/>
-      <g class="lines">
-        <path d="M72 85H468M72 163H468M72 65V189M468 65V189" stroke-dasharray="3 5"/>
-        <path d="M72 85C200 85 180 124 270 124S340 85 468 85M72 163C200 163 180 124 270 124S340 163 468 163" class="lit"/>
-        <path d="M72 85C168 85 200 124 270 124S372 85 468 85M72 163C168 163 200 124 270 124S372 163 468 163"/>
-        <circle cx="270" cy="124" r="76" stroke-dasharray="1 5"/>
-        <circle cx="270" cy="124" r="62" opacity=".5"/>
-      </g>
-      <use href="#joint" x="72" y="85"/><use href="#joint" x="72" y="163"/>
-      <use href="#joint" x="468" y="85"/><use href="#joint" x="468" y="163"/>
-      <use href="#hub" x="270" y="124"/>
-      <path class="symbol-line" d="M258 119h24M258 129h24"/>
-      <text x="72" y="48">Before</text><text class="focus" x="468" y="48">After</text>
-      <text x="270" y="32">Finance time</text><text x="270" y="229">Buyer time</text>
-    </svg>
-    <dl>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="8" r="5"/><path d="M4 24c0-10 20-10 20 0"/></svg>Your role</dt><dd>Review the records and decide what to keep or adjust.</dd></div>
-      <div><dt><svg class="symbol-line" aria-hidden="true" viewBox="0 0 28 28"><path d="M2 9l12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6"/></svg>What you get</dt><dd>A side-by-side review of the baseline, the target and the observed result, with any gaps in the evidence.</dd></div>
-    </dl>
   </article>
 </div></div>
 <section class="pale">

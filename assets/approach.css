@@ -168,96 +168,115 @@
 .motion-toggle.paused .play {
   display: block;
 }
-.plate-defs {
-  position: absolute;
-}
+/* The question stays with its passage until the last line passes it. */
 .steps article {
-  --gutter-stage: 8%;
+  --inset: clamp(64px, 10svh, 132px);
   scroll-margin-top: calc(var(--nav) + var(--dock));
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(28px, 3.3vw, 60px) var(--gutter-stage);
-  padding-block: clamp(52px, 5vw, 98px);
+  grid-template-columns: 47fr 45fr;
+  column-gap: 8%;
+  align-items: start;
+  padding-block: var(--inset) calc(1.32 * var(--inset));
 }
 .steps article + article {
   border-top: var(--divide);
 }
 .steps h2 {
-  font-size: clamp(40px, 4.05vw, 76px);
-  line-height: 1.07;
-  font-weight: 420;
-  margin-bottom: 0.42em;
-  max-width: 17ch;
+  font-size: clamp(39px, 5vw, 94px);
+  line-height: 1.08;
+  font-weight: 380;
   text-wrap: balance;
 }
-@media (min-width: 761px) {
-  .steps h2 em {
-    display: block;
+.steps h2 > * {
+  display: block;
+}
+@media (min-width: 761px) and (min-height: 590px) {
+  .steps h2 {
+    position: sticky;
+    top: calc(var(--nav) + var(--dock) + var(--inset));
   }
 }
-.steps p {
-  max-width: 50ch;
+.account {
+  padding-top: clamp(8px, 1vw, 18px);
 }
-.plate {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-.plate text {
-  text-anchor: middle;
-  font-size: 17px;
-  fill: var(--dim);
-  letter-spacing: -0.015em;
-}
-.plate .focus {
-  fill: var(--mist);
-}
-.plate .lines,
-.symbol-line {
-  stroke: #639398;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-  stroke-width: 1.25;
-}
-.symbol-line {
-  stroke: var(--mist);
-  stroke-width: 1.8;
-}
-.plate .lit {
-  stroke: url(#trace-light) var(--mist);
-  stroke-width: 2.25;
-}
-.steps dl {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gutter-stage);
-}
-.steps dl div {
-  border-top: var(--divide);
-  padding-top: clamp(16px, 1.6vw, 26px);
-}
-.steps dt {
-  font-size: clamp(12px, 0.86vw, 15px);
-  font-weight: 550;
-  letter-spacing: 0.1em;
-  color: var(--mist);
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.steps dt svg {
-  width: 20px;
-  height: 20px;
-}
-.steps dd {
-  font-size: clamp(15px, 1.16vw, 20px);
-  margin-top: 10px;
-  max-width: 50ch;
+.account p {
+  max-width: 46ch;
+  font-size: clamp(18px, 1.5vw, 26px);
   line-height: 1.55;
+  letter-spacing: -0.019em;
+}
+.account .scene {
+  font:
+    430 clamp(26px, 2.35vw, 44px) / 1.32 Manrope,
+    sans-serif;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  margin-bottom: clamp(24px, 4svh, 48px);
+}
+.account .decision {
+  position: relative;
+  margin-top: clamp(40px, 7svh, 84px);
+  padding-top: clamp(28px, 4.5svh, 60px);
+  margin-bottom: clamp(20px, 3svh, 40px);
+}
+.decision::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  transform-origin: left;
+  background: linear-gradient(to right, var(--sea), var(--rule) 46%);
+}
+.account strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.account .outcome strong {
+  color: var(--mist);
+}
+
+/* Collapse nothing. Only a running observer can mark the next lines as waiting. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .steps .waiting {
+    opacity: 0;
+  }
+  .steps h2.arriving > * {
+    animation: open-question 0.76s var(--out) backwards;
+  }
+  .steps h2.arriving em {
+    animation-delay: 80ms;
+  }
+  .account .arriving {
+    animation: open-passage 0.72s var(--out) var(--wait) backwards;
+  }
+  .account .decision.arriving::before {
+    animation: draw-horizon 0.8s var(--out) var(--wait) backwards;
+  }
+}
+@keyframes open-question {
+  from {
+    clip-path: inset(0 -5% 100%);
+    transform: translateY(0.65em);
+  }
+  to {
+    clip-path: inset(-10% -5% -15%);
+    transform: translateY(0);
+  }
+}
+@keyframes open-passage {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes draw-horizon {
+  from {
+    transform: scaleX(0);
+  }
 }
 .rail:not(.ready) .flow {
   height: var(--dock);
@@ -297,34 +316,31 @@
     font-size: 11px;
   }
   .steps article {
-    --gutter-stage: 5%;
-  }
-  .steps h2 {
-    font-size: clamp(32px, 4.65vw, 42px);
-  }
-  .plate text {
-    font-size: 19px;
+    column-gap: 5%;
   }
 }
 @media (max-width: 760px) {
   .steps article {
+    --inset: clamp(40px, 7svh, 72px);
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 40px;
-  }
-  .steps p {
-    max-width: 60ch;
+    row-gap: 32px;
   }
   .steps h2 {
-    font-size: clamp(32px, 8.8vw, 48px);
-    max-width: none;
+    font-size: clamp(36px, 10vw, 60px);
   }
-  .plate {
-    max-width: 500px;
-    margin: auto;
+  .account {
+    padding: 0;
   }
-  .plate text {
-    font-size: 18px;
+  .account p {
+    font-size: 17px;
+  }
+  .account .scene {
+    font-size: clamp(22px, 5.8vw, 30px);
+    margin-bottom: 20px;
+  }
+  .account .decision {
+    margin-block: 32px 16px;
+    padding-top: 24px;
   }
 }
 @media (max-width: 620px) {
@@ -355,16 +371,6 @@
     width: 6px;
     height: 6px;
   }
-  .steps dl {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .steps dd {
-    margin-top: 6px;
-  }
-  .plate text {
-    font-size: 19px;
-  }
   .motion-toggle:before {
     background: var(--canvas);
     z-index: -1;
@@ -374,9 +380,6 @@
   }
 }
 @media (max-width: 355px) {
-  .plate text {
-    font-size: 21px;
-  }
   .station {
     font-size: 12px;
   }
@@ -399,20 +402,16 @@
   }
 }
 @media (prefers-contrast: more) {
-  .plate text,
-  .steps dd,
-  .steps p {
-    fill: var(--ink);
+  .account p {
     color: var(--ink);
-  }
-  .plate .lines,
-  .plate .lit {
-    stroke: var(--mist);
   }
 }
 @media print {
   .motion-toggle {
     display: none;
+  }
+  .steps h2 {
+    position: static;
   }
   .steps {
     padding: 0;

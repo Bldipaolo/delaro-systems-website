@@ -226,6 +226,40 @@
     link.addEventListener('focus', enter);
     link.addEventListener('blur', leave);
   });
+  // Reveal each question and each thought once. Only stagger lines that
+  // enter together (a stage jump or a fast scroll), never queue the page.
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const parts = guide.querySelectorAll('.steps h2, .account p');
+    // Start slightly inside the viewport, even on a slow trackpad scroll.
+    const inset = Math.min(120, Math.round(innerHeight * 0.13));
+    const reader = new IntersectionObserver(
+      (entries) => {
+        let index = 0;
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          reader.unobserve(target);
+          target.classList.remove('waiting');
+          if (reduced.matches) continue;
+          target.style.setProperty('--wait', Math.min(index++, 4) * 70 + 'ms');
+          target.classList.add('arriving');
+        }
+      },
+      { rootMargin: '0px 0px -' + inset + 'px 0px' },
+    );
+    parts.forEach((part) => {
+      reader.observe(part);
+      part.classList.add('waiting');
+    });
+    reduced.addEventListener(
+      'change',
+      () => {
+        reader.disconnect();
+        parts.forEach((part) => part.classList.remove('waiting', 'arriving'));
+      },
+      { once: true },
+    );
+  }
+
   if (!ctx) return;
   toggle.addEventListener('click', () => {
     paused = !paused;
