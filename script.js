@@ -267,6 +267,25 @@ if (contactForm) {
   const submit = contactForm.querySelector('button[type="submit"]');
   const submitLabel = contactForm.querySelector('[data-submit-label]');
 
+  const message = contactForm.elements.namedItem('challenge');
+  const help = document.getElementById('challenge-help');
+  function updateCount() {
+    const length = message.value.trim().length;
+    const left = message.minLength - length;
+    if (!length) help.textContent = message.minLength + ' characters minimum';
+    else if (left > 0) help.textContent = left + (left === 1 ? ' more character' : ' more characters');
+    else help.textContent = message.value.length + ' / ' + message.maxLength;
+  }
+  message.addEventListener('input', updateCount);
+  updateCount();
+
+  contactForm.addEventListener('input', ({ target }) => {
+    if (!target.hasAttribute('aria-invalid')) return;
+    target.removeAttribute('aria-invalid');
+    document.getElementById(target.name + '-error').textContent = '';
+    if (!contactForm.querySelector('[aria-invalid]')) status.textContent = '';
+  });
+
   const markStarted = () => {
     if (startedAt) startedAt.value = String(Date.now());
   };
@@ -297,6 +316,7 @@ if (contactForm) {
 
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submit.disabled) return;
     clearErrors();
 
     const fields = {};
@@ -336,6 +356,8 @@ if (contactForm) {
         throw new Error(result.message || 'Your inquiry could not be delivered.');
       }
       contactForm.reset();
+      updateCount();
+      if (response.status === 201) contactForm.dispatchEvent(new Event('inquiry-delivered'));
       markStarted();
       status.textContent = result.message;
       status.classList.add('is-success');

@@ -28,6 +28,10 @@ npm run check
 
 This runs link/structure linting, JavaScript syntax checks, mocked contact endpoint tests, and a static production build into `dist/`.
 
+## Contact page
+
+The folded plane in `assets/flight.js` banks when focus moves between fields. It settles after the entrance, stays still for reduced motion or Save-Data, and takes off only for an HTTP 201 delivery response while in view. To preview success and failure without sending mail, intercept the contact POST in a local browser test and return a JSON response with `ok` and `message`. Check that a failed submission preserves the draft.
+
 ## Contact delivery
 
 The contact form posts to the Vercel Function at `/api/contact`. It includes server-side validation, same-origin checks, a honeypot, minimum-completion timing, a 16 KB body limit, bounded per-instance request throttling, and Resend delivery.

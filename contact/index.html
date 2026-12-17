@@ -13,7 +13,9 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/contact.css">
   <script src="/script.js" defer></script>
+  <script src="/assets/flight.js" defer></script>
 </head>
 <body class="contact" id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,19 +36,54 @@
   <button type="button" class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><i></i><i></i></button>
  </div>
 </header>
-<main id="main">
-<section class="wrap lab"><div><h1>Let’s talk<br><em>operations.</em></h1><p>Tell us about one task, handoff, or decision that takes longer than it should. A recent example is a good place to start.</p><p class="note">Please leave out passwords, customer records, and other sensitive details.</p></div><form class="inquiry-form" data-contact-form action="/api/contact" method="post" novalidate>
-              <div class="form-heading"><h2>Operational inquiry</h2><p>All fields are required.</p></div>
-              <div class="form-field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="name-error" /><span class="field-error" id="name-error"></span></div>
-              <div class="form-field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" required aria-describedby="email-error" /><span class="field-error" id="email-error"></span></div>
-              <div class="form-field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" minlength="2" maxlength="160" required aria-describedby="company-error" /><span class="field-error" id="company-error"></span></div>
-              <div class="form-field"><label for="challenge">Operational challenge</label><textarea id="challenge" name="challenge" rows="4" minlength="30" maxlength="3000" required aria-describedby="challenge-help challenge-error"></textarea><span class="field-help" id="challenge-help">What is happening, who is involved, and what consequence does it create?</span><span class="field-error" id="challenge-error"></span></div>
-              <div class="form-trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-              <input type="hidden" name="startedAt" value="" data-started-at />
-              <button class="button button-light form-submit" type="submit"><span data-submit-label>Send inquiry</span><svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-              <p class="form-note">Your information is used only to review and respond to this inquiry.</p>
-            </form></section>
+<main id="main" class="wrap correspondence">
+  <div class="invitation">
+    <h1>Let’s talk<br><em>operations.</em></h1>
+    <p>Tell us about one task, handoff, or decision that takes longer than it should. A recent example is a good place to start.</p>
+    <canvas class="flight" width="660" height="330" aria-hidden="true"></canvas>
+  </div>
+  <form class="inquiry-form" data-contact-form action="/api/contact" method="post" novalidate aria-labelledby="contact-title">
+    <div class="form-heading">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>All fields required</p>
+    </div>
+    <div class="form-field">
+      <label for="name">Name</label>
+      <div class="entry"><input id="name" name="name" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="name-error"></div>
+      <span class="field-error" id="name-error"></span>
+    </div>
+    <div class="form-field">
+      <label for="email">Work email</label>
+      <div class="entry"><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254" inputmode="email" required aria-describedby="email-error"></div>
+      <span class="field-error" id="email-error"></span>
+    </div>
+    <div class="form-field">
+      <label for="company">Company</label>
+      <div class="entry"><input id="company" name="company" placeholder="Company name" autocomplete="organization" minlength="2" maxlength="160" required aria-describedby="company-error"></div>
+      <span class="field-error" id="company-error"></span>
+    </div>
+    <div class="form-field">
+      <div class="message-heading">
+        <label for="challenge">Where does work slow down?</label>
+        <span id="challenge-help">30 characters minimum</span>
+      </div>
+      <div class="entry">
+        <textarea id="challenge" name="challenge" rows="3" minlength="30" maxlength="3000" required aria-describedby="challenge-help challenge-error" placeholder="For example, our sales team spends hours chasing approvals before we can send a quote."></textarea>
+      </div>
+      <span class="field-error" id="challenge-error"></span>
+      <p class="field-help">Please leave out passwords, customer records, and other sensitive details.</p>
+    </div>
+    <div class="form-trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="startedAt" value="" data-started-at>
+    <div class="send-row">
+      <button class="button form-submit" type="submit">
+        <span data-submit-label>Send inquiry</span>
+        <svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </button>
+      <p class="form-note">We use your details only to review and respond to your inquiry.</p>
+    </div>
+    <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+  </form>
 </main>
 <footer>
  <div class="wrap">

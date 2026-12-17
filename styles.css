@@ -349,8 +349,7 @@ header.scrolled {
   font-weight: 460;
 }
 .chapter p,
-.intro p,
-.lab > div > p {
+.intro p {
   font-size: clamp(17px, 1.33vw, 22px);
   line-height: 1.62;
   max-width: 48ch;
@@ -486,20 +485,17 @@ header.scrolled {
 }
 
 /* Supporting pages */
-.intro,
-.lab {
+.intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 7%;
   padding-block: calc(var(--nav) + clamp(54px, 8vw, 144px)) clamp(72px, 9vw, 176px);
 }
-.intro > div,
-.lab > div {
+.intro > div {
   animation: arrive 0.9s var(--out);
 }
-.intro h1,
-.lab h1 {
+.intro h1 {
   font-size: clamp(56px, 6.55vw, 112px);
 }
 .intro p {
@@ -630,92 +626,10 @@ details[open] div {
   margin: 32px 8% 15px 32%;
   animation: arrive 0.4s var(--out);
 }
-details h2,
-.lab form h2 {
+details h2 {
   font-size: clamp(24px, 2vw, 36px);
   line-height: 1.25;
   letter-spacing: -0.025em;
-}
-.lab {
-  padding-block: calc(var(--nav) + 6vw) 7vw;
-  min-height: 92svh;
-  align-items: start;
-}
-.lab > div {
-  position: sticky;
-  top: calc(var(--nav) + 6vw);
-}
-.lab > div > p.note {
-  font-size: 14px;
-  color: #9eb2bd;
-  max-width: 46ch;
-}
-.lab form {
-  background: linear-gradient(145deg, #192c36, #0e1822);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: clamp(24px, 3vw, 60px);
-  animation: arrive 0.8s var(--out);
-}
-.lab form p,
-.field-help,
-.field-error {
-  font-size: 14px;
-  line-height: 1.55;
-  display: block;
-}
-.lab form p {
-  margin-top: 12px;
-}
-.lab label {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  margin: 20px 0 7px;
-}
-input,
-select,
-textarea {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  background: #08161eab;
-  border: 1px solid #435963;
-  border-radius: 5px;
-  padding: 11px 14px;
-  caret-color: var(--sea);
-}
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 1px solid var(--sea);
-  outline-offset: 1px;
-}
-textarea {
-  resize: vertical;
-}
-.field-help,
-.field-error {
-  margin-top: 7px;
-  color: var(--dim);
-}
-.form-trap,
-.field-error:empty,
-.lab form p:empty {
-  display: none;
-}
-.lab form button {
-  margin-top: 24px;
-}
-.field-error,
-.lab form .is-error {
-  color: #ffaea1;
-}
-[aria-invalid='true'] {
-  border-color: #ff9587;
-}
-.is-success {
-  color: var(--mist);
 }
 footer {
   position: relative;
@@ -797,9 +711,6 @@ footer {
     order: 3;
     width: 100%;
   }
-  .lab {
-    gap: 4%;
-  }
 }
 @media (max-width: 850px) {
   .actions {
@@ -876,28 +787,19 @@ footer {
     height: 64px;
     margin: -16px;
   }
-  .lab,
   .intro,
   .spread {
     grid-template-columns: 1fr;
     gap: 44px;
   }
-  .spread h2,
-  .lab > div {
+  .spread h2 {
     position: static;
   }
-  .intro p,
-  .lab > div > p {
+  .intro p {
     max-width: 55ch;
     margin: 22px 0 0;
   }
   .intro,
-  .lab {
-    padding-block: calc(var(--nav) + 52px) 72px;
-  }
-  .lab form {
-    min-width: 0;
-  }
   .intro picture {
     aspect-ratio: 1.65;
   }
@@ -993,11 +895,7 @@ footer {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
-  .lab form {
-    padding: 22px 18px;
-  }
-  .intro h1,
-  .lab h1 {
+  .intro h1 {
     font-size: clamp(44px, 12vw, 64px);
   }
 }
