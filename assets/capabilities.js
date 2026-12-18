@@ -357,10 +357,6 @@
   const canvases = [...root.querySelectorAll('.study')];
   const contexts = canvases.map((canvas) => canvas.getContext('2d'));
   if (!contexts.every(Boolean)) return;
-  const toggle = document.createElement('button');
-  toggle.className = 'study-control';
-  toggle.type = 'button';
-  toggle.setAttribute('aria-label', 'Pause capability animation');
   const cursor = { x: 160, weight: 0 };
   let hoveringChart = false,
     touched = false;
@@ -369,8 +365,7 @@
     previous = 0,
     elapsed = 0,
     open = 0;
-  let paused = false,
-    visible = false,
+  let visible = false,
     pointed = false;
 
   function schedule() {
@@ -381,7 +376,7 @@
     if (!visible || document.hidden || active < 0) return;
     const dt = Math.min(0.05, (now - previous) / 1000);
     previous = now;
-    const moving = !reduced.matches && !paused;
+    const moving = !reduced.matches;
     if (moving) elapsed += dt;
     if (moving) {
       const ease = 1 - Math.exp(-dt * 8);
@@ -437,18 +432,11 @@
     touched = hoveringChart = false;
     visible = false;
     const canvas = canvases[active];
-    canvas.after(toggle);
     view.observe(canvas);
     sizes.observe(canvas);
     inspect();
     resize();
   }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    toggle.toggleAttribute('data-paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Play capability animation' : 'Pause capability animation');
-    schedule();
-  });
   for (const el of root.querySelectorAll('.choices a, .study')) {
     for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur'])
       el.addEventListener(event, inspect);

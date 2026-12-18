@@ -4,7 +4,6 @@
   const guide = document.querySelector('.guide');
   const rail = guide.querySelector('.rail');
   const flow = rail.querySelector('.flow');
-  const toggle = flow.querySelector('.motion-toggle');
   const canvas = flow.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const links = [...rail.querySelectorAll('a')];
@@ -25,7 +24,6 @@
     focus = 0,
     emphasis = 0,
     elapsed = 0,
-    paused = false,
     lastLift = -1,
     previous = 0;
   const strands = [];
@@ -163,8 +161,6 @@
     }
     const still = reduced.matches;
     const expanded = !still && fold < 1;
-    const hideToggle = !expanded;
-    if (toggle.hidden !== hideToggle) toggle.hidden = hideToggle;
     let progress = 0;
     for (let i = 1; i < anchors.length; i++) {
       progress += clamp((scroll - anchors[i - 1]) / (anchors[i] - anchors[i - 1]));
@@ -180,7 +176,7 @@
     if (!ctx || scroll > end) return;
     // Only the expanded artwork owns a clock. Pinning the ribbon returns
     // control to scroll position, independent of time spent on the page.
-    const playing = expanded && !paused && pin - scroll < innerHeight;
+    const playing = expanded && pin - scroll < innerHeight;
     if (playing) elapsed += delta;
     const intro = clamp(elapsed / 4100);
     const target = over >= 0 && !still ? 1 : 0;
@@ -261,12 +257,6 @@
   }
 
   if (!ctx) return;
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    toggle.classList.toggle('paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Play ribbon animation' : 'Pause ribbon animation');
-    schedule();
-  });
   rail.classList.add('ready');
   measure();
   addEventListener('scroll', schedule, { passive: true });

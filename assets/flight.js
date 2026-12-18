@@ -3,7 +3,6 @@
   const canvas = document.querySelector('.flight');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const pause = document.querySelector('.invitation .pause');
   const form = document.querySelector('[data-contact-form]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => reduced.matches || navigator.connection?.saveData;
@@ -166,7 +165,6 @@
   }
 
   let visible = false,
-    paused = false,
     frame = 0,
     last = 0,
     elapsed = 0,
@@ -182,16 +180,10 @@
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
     if (still()) {
-      pause.hidden = true;
       elapsed = 5;
       send = null;
       bank = 0;
       draw(5, 0, 0, false);
-      return;
-    }
-    if (pause.hidden) pause.hidden = false;
-    if (paused) {
-      draw(elapsed, bank, send ?? 0);
       return;
     }
     elapsed += dt;
@@ -225,13 +217,6 @@
     last = 0;
     schedule();
   }
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    pause.parentElement.classList.toggle('paused', paused);
-    pause.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
-    pause.querySelector('path').setAttribute('d', paused ? 'M4 2L13 8 4 14Z' : 'M5 3v10M11 3v10');
-    restartClock();
-  });
   reduced.addEventListener('change', restartClock);
   navigator.connection?.addEventListener('change', restartClock);
   document.addEventListener('visibilitychange', restartClock);
@@ -244,7 +229,7 @@
     schedule();
   });
   form.addEventListener('inquiry-delivered', () => {
-    if (!visible || paused || still()) return;
+    if (!visible || still()) return;
     send = 0;
     schedule();
   });

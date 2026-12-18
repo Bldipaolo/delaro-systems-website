@@ -47,7 +47,6 @@
   const context = canvas.getContext('2d');
   if (!context) return;
   const hero = canvas.closest('.conviction');
-  const toggle = hero.querySelector('.pause');
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const smooth = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
@@ -104,7 +103,6 @@
     height,
     scale,
     visible = false,
-    paused = false,
     frame = 0,
     last = 0,
     time = 0;
@@ -114,12 +112,12 @@
   function render(now) {
     frame = 0;
     if (!visible || document.hidden || !width) return;
-    const moving = !still() && !paused;
+    const moving = !still();
     if (moving && last) time += Math.min(48, now - last) / 1000;
     last = now;
     const t = still() ? 3.4 : time;
     if (still()) scroll = 0;
-    else if (!paused) scroll = smooth((scrollY / hero.offsetHeight - 0.04) / 0.92);
+    else scroll = smooth((scrollY / hero.offsetHeight - 0.04) / 0.92);
     const settle = smooth(t / 2.35);
     const size = scale * (0.96 + settle * 0.04 - scroll * 0.045);
     context.clearRect(0, 0, width, height);
@@ -188,16 +186,8 @@
   }
   function settings() {
     if (reduced.matches) time = Math.max(2.7, time);
-    toggle.hidden = still();
     schedule();
   }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    last = 0;
-    hero.classList.toggle('paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
-    schedule();
-  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     last = 0;
@@ -207,7 +197,7 @@
   addEventListener(
     'scroll',
     () => {
-      if (!paused && !still() && scrollY < hero.offsetHeight) schedule();
+      if (!still() && scrollY < hero.offsetHeight) schedule();
     },
     { passive: true },
   );

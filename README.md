@@ -30,7 +30,7 @@ This runs link/structure linting, JavaScript syntax checks, mocked contact endpo
 
 ## Contact page
 
-The folded plane in `assets/flight.js` banks when focus moves between fields. Its etched lines stay anchored to each fold as the entrance blends into a gentle glide. The animation can be paused, stays still for reduced motion or Save-Data, and takes off only for an HTTP 201 delivery response while in view. To preview success and failure without sending mail, intercept the contact POST in a local browser test and return a JSON response with `ok` and `message`. Check that a failed submission preserves the draft.
+The folded plane in `assets/flight.js` banks when focus moves between fields. Its etched lines stay anchored to each fold as the entrance blends into a gentle glide. The animation stays still for reduced motion or Save-Data and takes off only for an HTTP 201 delivery response while in view. To preview success and failure without sending mail, intercept the contact POST in a local browser test and return a JSON response with `ok` and `message`. Check that a failed submission preserves the draft.
 
 ## Contact delivery
 
@@ -58,9 +58,9 @@ The in-function throttle is defense in depth; serverless instances do not share 
 
 ## Public guides
 
-The three information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. The expanded ribbon moves at rest until paused or collapsed. Check the pause button with Space and Enter, and verify that reduced motion opens with a static compact ribbon. On Approach, scroll through each question, example and takeaway. Check that they reveal once, remain visible on the way back, and are readable without JavaScript or with reduced motion enabled. Capabilities uses `assets/guide.js`. The homepage has its own animation.
+The three information pages share `assets/guide.css`. Approach uses `assets/approach.css` and `assets/approach.js` for its scroll-linked stage navigation. The expanded ribbon moves at rest until collapsed. Verify that reduced motion opens with a static compact ribbon. On Approach, scroll through each question, example and takeaway. Check that they reveal once, remain visible on the way back, and are readable without JavaScript or with reduced motion enabled. Capabilities uses `assets/guide.js`. The homepage has its own animation.
 
-On Capabilities, `assets/capabilities.js` draws a small animated example for the active tab. Hover the selected label or canvas, use the arrow keys or press the illustration on touch screens. Move across the reporting chart to inspect the illustrative series. No client records or measured values are used. Test pause and resume, tab changes, scrolling the study out of view and reduced motion.
+On Capabilities, `assets/capabilities.js` draws a small animated example for the active tab. Hover the selected label or canvas, use the arrow keys or press the illustration on touch screens. Move across the reporting chart to inspect the illustrative series. No client records or measured values are used. Test tab changes, scrolling the study out of view and reduced motion.
 
 Capabilities uses link fragments so visitors can share a specific topic. Check the keyboard arrows, Home and End, the mobile capability picker, and browser history after switching topics.
 
@@ -68,6 +68,6 @@ The Company page draws an original fingerprint from mathematical curves in `asse
 
 ## Homepage motion
 
-The 72 glass pieces in `assets/horizon.js` float independently at the top of the homepage. Native scrolling gathers them into four bands, closes the seams and restores the original ribbon and camera angle by Measure. Scrolling back releases the pieces again. The bottom navigation links to each chapter. Use Pause to freeze the artwork. Reduced motion, Save-Data, and missing WebGL use local WebP stills. Inter and Manrope are served locally with licenses in `assets/fonts/`.
+The 72 glass pieces in `assets/horizon.js` float independently at the top of the homepage. Native scrolling gathers them into four bands, closes the seams and restores the original ribbon and camera angle by Measure. Scrolling back releases the pieces again. The bottom navigation links to each chapter. Reduced motion, Save-Data, and missing WebGL use local WebP stills. Inter and Manrope are served locally with licenses in `assets/fonts/`.
 
-Test both slow scrolling and fast direction changes across all four chapters. The text should settle just ahead of the glass, with no bounce. Check the chapter links, pause and resume, keyboard navigation, the mobile menu and reduced motion.
+Test both slow scrolling and fast direction changes across all four chapters. The text should settle just ahead of the glass, with no bounce. Check the chapter links, keyboard navigation, the mobile menu and reduced motion.

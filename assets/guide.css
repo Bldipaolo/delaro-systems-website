@@ -178,34 +178,6 @@ dt {
   display: block;
   margin-top: 0;
 }
-.study-control {
-  position: absolute;
-  bottom: -10px;
-  right: -10px;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  color: var(--dim);
-  opacity: 0.85;
-  transition:
-    opacity 0.2s,
-    color 0.2s;
-  outline-offset: -3px;
-}
-.study-control::before {
-  content: '';
-  width: 5px;
-  height: 10px;
-  border-inline: 2px solid;
-}
-.study-control[data-paused]::before {
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-right: 0;
-  border-left: 9px solid;
-}
 @media (hover: hover) and (pointer: fine) {
   #reporting .study {
     cursor: crosshair;
@@ -213,22 +185,8 @@ dt {
   .explorer .choices a:not([aria-selected='true']):hover {
     background-color: #96ffef09;
   }
-  .explorer .choices a[aria-selected='true']:hover,
-  .study-control:hover {
+  .explorer .choices a[aria-selected='true']:hover {
     color: var(--ink);
-  }
-  .study-control:not([data-paused]) {
-    opacity: 0;
-  }
-  .cap-heading:hover .study-control,
-  .study-control:not([data-paused]):focus-visible,
-  .explorer:has(.choices a[aria-selected='true']:hover) .study-control {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .study-control {
-    display: none;
   }
 }
 .explorer article > p {
@@ -287,13 +245,6 @@ dt {
   width: 74%;
   height: 100%;
   mask-image: linear-gradient(90deg, transparent, #000 24%, #000 88%, transparent);
-}
-.conviction .pause {
-  position: absolute;
-  bottom: 26px;
-  right: 0;
-  width: 40px;
-  height: 40px;
 }
 #why,
 #judgment {
@@ -441,10 +392,6 @@ dt {
     width: min(86%, 272px);
     justify-self: center;
   }
-  .study-control {
-    right: 0;
-    bottom: 0;
-  }
   .reason p:first-child {
     font-size: 21px;
   }
@@ -498,9 +445,6 @@ dt {
     width: 155%;
     margin-inline: -27.5%;
     height: clamp(268px, 78vw, 425px);
-  }
-  .conviction .pause {
-    bottom: 18px;
   }
 }
 @media (prefers-contrast: more) {

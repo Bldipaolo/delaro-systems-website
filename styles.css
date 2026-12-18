@@ -392,8 +392,7 @@ header.scrolled {
 .scroll,
 .tracker,
 .tracker nav,
-.tracker nav a,
-.pause {
+.tracker nav a {
   display: flex;
   align-items: center;
 }
@@ -401,8 +400,7 @@ header.scrolled {
   gap: 16px;
   padding-right: 10px;
 }
-.scroll span,
-.pause {
+.scroll span {
   border: 1px solid #c6dce150;
   display: grid;
   place-items: center;
@@ -420,7 +418,6 @@ header.scrolled {
   color: #d2dde3;
 }
 .tracker {
-  gap: 28px;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -471,17 +468,6 @@ header.scrolled {
   background: var(--sea);
   transform-origin: left;
   transform: scaleX(var(--fill, 0.12));
-}
-.pause {
-  background: #0b172045;
-}
-.paused .pause svg path {
-  d: path('M4 2 L13 8 L4 14 Z');
-  fill: currentColor;
-  stroke-width: 0;
-}
-.pause[hidden] {
-  display: none;
 }
 
 /* Supporting pages */
@@ -686,8 +672,7 @@ footer {
   summary:hover {
     color: var(--sea);
   }
-  .scroll:hover span,
-  .pause:hover {
+  .scroll:hover span {
     background: #64ebd916;
     border-color: var(--sea);
   }
@@ -868,9 +853,6 @@ footer {
   .scroll b {
     display: none;
   }
-  .tracker {
-    gap: 14px;
-  }
   .tracker nav a {
     padding: 0 8px;
   }
@@ -970,9 +952,6 @@ footer {
     animation: none !important;
     transition: none !important;
   }
-  .pause {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -1012,9 +991,6 @@ footer {
   }
 }
 @media (scripting: none) {
-  .pause {
-    display: none;
-  }
   .controls {
     display: none;
   }

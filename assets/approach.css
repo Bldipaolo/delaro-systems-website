@@ -132,42 +132,6 @@
 .steps {
   padding-top: var(--travel);
 }
-.motion-toggle {
-  position: absolute;
-  top: var(--lift);
-  right: max(10px, calc(var(--gutter) - 22px));
-  width: 44px;
-  height: 44px;
-  z-index: 1;
-  pointer-events: auto;
-  border-radius: 50%;
-  color: var(--dim);
-  display: grid;
-  place-items: center;
-  outline-offset: -4px;
-}
-.motion-toggle:before {
-  content: '';
-  border-radius: inherit;
-  position: absolute;
-  inset: 7px;
-  border: var(--divide);
-  transition:
-    border-color 0.18s,
-    color 0.18s;
-}
-.motion-toggle:hover:before,
-.motion-toggle:focus-visible:before {
-  border-color: var(--mist);
-}
-.motion-toggle[hidden],
-.motion-toggle .play,
-.motion-toggle.paused .pause {
-  display: none;
-}
-.motion-toggle.paused .play {
-  display: block;
-}
 /* The question stays with its passage until the last line passes it. */
 .steps article {
   --inset: clamp(64px, 10svh, 132px);
@@ -371,13 +335,6 @@
     width: 6px;
     height: 6px;
   }
-  .motion-toggle:before {
-    background: var(--canvas);
-    z-index: -1;
-  }
-  .motion-toggle {
-    right: 2px;
-  }
 }
 @media (max-width: 355px) {
   .station {
@@ -407,9 +364,6 @@
   }
 }
 @media print {
-  .motion-toggle {
-    display: none;
-  }
   .steps h2 {
     position: static;
   }

@@ -21,21 +21,12 @@
   line-height: 1.62;
   letter-spacing: -0.016em;
 }
-.flight-art {
-  position: relative;
-  width: 124%;
-  margin: clamp(18px, 3svh, 46px) 0 0 -18%;
-}
 .flight {
   display: block;
-  width: 100%;
+  width: 124%;
   height: auto;
+  margin: clamp(18px, 3svh, 46px) 0 0 -18%;
   pointer-events: none;
-}
-.flight-art .pause {
-  position: absolute;
-  right: 4%;
-  bottom: 5%;
 }
 .inquiry-form {
   min-width: 0;
@@ -205,7 +196,7 @@
   .entry textarea {
     padding-block: 8px 10px;
   }
-  .flight-art {
+  .flight {
     width: min(124%, 90svh);
     margin-top: 10px;
   }
@@ -225,7 +216,7 @@
     margin-top: 18px;
     max-width: 50ch;
   }
-  .flight-art {
+  .flight {
     width: 96%;
     margin: 4px 0 -8px -10%;
     max-width: 430px;

@@ -32,7 +32,6 @@ function chapterMotion() {
   const links = [...story.querySelectorAll('.tracker a')];
   const next = story.querySelector('.scroll');
   const controls = story.querySelector('.controls');
-  const pause = story.querySelector('.pause');
   const stage = story.querySelector('.stage');
   const canvas = stage.querySelector('canvas');
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -40,8 +39,7 @@ function chapterMotion() {
   let previous = 0,
     seconds = 0,
     frame = 0,
-    active = -1,
-    paused = false;
+    active = -1;
   let mouseX = 0,
     mouseY = 0,
     x = 0,
@@ -78,7 +76,7 @@ function chapterMotion() {
       });
       return { copy, parts, height, start };
     });
-    if (!paused) draw?.resize();
+    draw?.resize();
     dirty = true;
     refresh();
   }
@@ -140,7 +138,7 @@ function chapterMotion() {
     const dt = Math.min(now - previous, 50);
     previous = now;
     const lastText = textY;
-    const animate = !reduceMotion.matches && !paused;
+    const animate = !reduceMotion.matches;
     // Two short, time-based filters absorb discrete wheel ticks. Accelerate
     // on long swipes and settle exactly at rest, including on high-Hz screens.
     if (!animate || lastY == null || scroll >= total || lastY >= total) {
@@ -173,29 +171,19 @@ function chapterMotion() {
   }
   function loadArt() {
     stage.classList.remove('live');
-    pause.hidden = true;
     if (reduceMotion.matches || navigator.connection?.saveData) return;
     import('/assets/horizon.js')
       .then(({ makeHorizon }) => {
         draw = makeHorizon(canvas);
-        pause.hidden = !draw;
         refresh();
       })
       .catch(() => {
         draw = null;
       });
   }
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    pause.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
-    pause.querySelector('path').setAttribute('d', paused ? 'M4 2L13 8 4 14Z' : 'M5 3v10M11 3v10');
-    story.classList.toggle('paused', paused);
-    resize();
-  });
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     draw = null;
-    pause.hidden = true;
     stage.classList.remove('live');
   });
   canvas.addEventListener('webglcontextrestored', loadArt);
@@ -210,7 +198,6 @@ function chapterMotion() {
     { passive: true },
   );
   reduceMotion.addEventListener('change', () => {
-    if (paused) pause.click();
     resize();
     if (!draw) loadArt();
     else stage.classList.toggle('live', !reduceMotion.matches);
