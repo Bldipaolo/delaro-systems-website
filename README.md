@@ -30,7 +30,7 @@ This runs link/structure linting, JavaScript syntax checks, mocked contact endpo
 
 ## Contact page
 
-The folded plane in `assets/flight.js` banks when focus moves between fields. It settles after the entrance, stays still for reduced motion or Save-Data, and takes off only for an HTTP 201 delivery response while in view. To preview success and failure without sending mail, intercept the contact POST in a local browser test and return a JSON response with `ok` and `message`. Check that a failed submission preserves the draft.
+The folded plane in `assets/flight.js` banks when focus moves between fields. Its etched lines stay anchored to each fold as the entrance blends into a gentle glide. The animation can be paused, stays still for reduced motion or Save-Data, and takes off only for an HTTP 201 delivery response while in view. To preview success and failure without sending mail, intercept the contact POST in a local browser test and return a JSON response with `ok` and `message`. Check that a failed submission preserves the draft.
 
 ## Contact delivery
 

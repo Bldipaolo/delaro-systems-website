@@ -3,6 +3,7 @@
   const canvas = document.querySelector('.flight');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const pause = document.querySelector('.invitation .pause');
   const form = document.querySelector('[data-contact-form]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => reduced.matches || navigator.connection?.saveData;
@@ -23,7 +24,7 @@
     }
   }
 
-  function fold(tip, a, b, stops, shine) {
+  function fold(tip, a, b, count, stops, shine) {
     const base = ctx.createLinearGradient(...a, ...b);
     stops.forEach(([at, color]) => base.addColorStop(at, color));
     path([a, tip, b], base);
@@ -31,12 +32,12 @@
     const middle = mix(a, b, 0.5);
     const light = ctx.createLinearGradient(...middle, ...tip);
     light.addColorStop(0, '#03142480');
-    light.addColorStop(shine - 0.16, '#09546714');
+    light.addColorStop(clamp(shine - 0.16), '#09546714');
     light.addColorStop(shine, '#a1fff065');
-    light.addColorStop(shine + 0.18, '#0d394805');
+    light.addColorStop(clamp(shine + 0.18), '#0d394805');
     light.addColorStop(1, '#d1fffba6');
     path([a, tip, b], light);
-    const count = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4);
+    // Keep each ridge fixed to the paper even as the projected fold changes width.
     for (let i = 1; i < count; i++) {
       const source = mix(a, b, i / count);
       path([source, mix(source, tip, 0.9)], i % 4 ? '#00182252' : '#abfff34d', 0.7);
@@ -74,15 +75,21 @@
     ctx.restore();
   }
 
-  function draw(t, bank, send) {
+  function draw(t, bank, send, animate = true) {
     const entry = 1 - Math.pow(1 - clamp(t / 1.45), 4);
     const settle = Math.sin(t * 2.65) * Math.pow(1 - clamp(t / 4.8), 2);
     const launch = clamp(send / 0.86) ** 2;
-    const pitch = 0.49 + bank * 0.06 + settle * 0.025 + launch * 0.14;
-    const tilt = 0.64 + bank * 0.22 - 0.34 * (1 - entry) + settle * 0.07;
+    // Fade the glide in under the last part of the entrance, with the wings
+    // following the nose slightly later. The wake shares the same moving anchor.
+    const glide = animate ? ease(clamp(t / 2.1)) * (1 - launch) : 0;
+    const phase = t * ((2 * Math.PI) / 5.8);
+    const lift = glide * Math.sin(phase);
+    const sway = glide * Math.sin(phase - 1.1);
+    const pitch = 0.49 + lift * 0.014 + bank * 0.06 + settle * 0.025 + launch * 0.14;
+    const tilt = 0.64 + sway * 0.032 + bank * 0.22 - 0.34 * (1 - entry) + settle * 0.07;
     const tip = [
-      583 - 172 * (1 - entry) + bank * 13 + launch * 465,
-      40 + 66 * (1 - entry) - bank * 13 - 7 * settle - launch * 315,
+      583 + sway * 4 - 172 * (1 - entry) + bank * 13 + launch * 465,
+      40 - lift * 7 + 38 * (1 - entry) - bank * 13 - 7 * settle - launch * 315,
     ];
     function project(x, y, z) {
       const depth = y * Math.cos(tilt) + z * Math.sin(tilt);
@@ -101,12 +108,13 @@
     ctx.clearRect(0, 0, 660, 330);
     ctx.save();
     ctx.globalAlpha = entry * (1 - ease(clamp((launch - 0.27) / 0.73)));
-    const shine = 0.56 - 0.23 * bank + 0.12 * settle - 0.24 * (1 - entry);
-    wake(mix(left, right, 0.47), bank, entry + launch);
+    const shine = 0.56 + 0.04 * sway - 0.23 * bank + 0.12 * settle - 0.24 * (1 - entry);
+    wake(mix(left, right, 0.47), bank, entry + launch + (animate ? t * 0.22 : 0));
     fold(
       tip,
       port,
       left,
+      24,
       [
         [0, '#bffdf0'],
         [0.05, '#46d3c5'],
@@ -119,6 +127,7 @@
       tip,
       left,
       keel,
+      25,
       [
         [0, '#143643'],
         [0.66, '#09202e'],
@@ -130,6 +139,7 @@
       tip,
       keel,
       right,
+      18,
       [
         [0, '#8ce1dc'],
         [0.14, '#207378'],
@@ -141,6 +151,7 @@
       tip,
       right,
       starboard,
+      29,
       [
         [0, '#bbfbf3'],
         [0.08, '#46cabb'],
@@ -154,8 +165,8 @@
     ctx.restore();
   }
 
-  // Only animate entry, a change of focus, or a confirmed delivery.
   let visible = false,
+    paused = false,
     frame = 0,
     last = 0,
     elapsed = 0,
@@ -170,14 +181,20 @@
     if (!visible || document.hidden) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
-    elapsed += dt;
     if (still()) {
+      pause.hidden = true;
       elapsed = 5;
       send = null;
       bank = 0;
-      draw(5, 0, 0);
+      draw(5, 0, 0, false);
       return;
     }
+    if (pause.hidden) pause.hidden = false;
+    if (paused) {
+      draw(elapsed, bank, send ?? 0);
+      return;
+    }
+    elapsed += dt;
     bank += (target - bank) * (1 - Math.exp(-dt * 6));
     if (Math.abs(bank - target) < 0.001) bank = target;
     if (send !== null) {
@@ -188,11 +205,11 @@
       }
     }
     draw(elapsed, bank, send ?? 0);
-    if (elapsed < 4.8 || bank !== target || send !== null) schedule();
-    else last = 0;
+    schedule();
   }
   new ResizeObserver(() => {
-    const width = Math.min(1980, Math.round((canvas.clientWidth * devicePixelRatio) / 2) * 2);
+    // Supersample fine strokes on low-density displays.
+    const width = Math.min(1980, Math.round((canvas.clientWidth * Math.max(2, devicePixelRatio)) / 2) * 2);
     if (!width || canvas.width === width) return;
     canvas.width = width;
     canvas.height = width / 2;
@@ -204,8 +221,20 @@
     last = 0;
     schedule();
   }).observe(canvas);
-  reduced.addEventListener('change', schedule);
-  document.addEventListener('visibilitychange', schedule);
+  function restartClock() {
+    last = 0;
+    schedule();
+  }
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.parentElement.classList.toggle('paused', paused);
+    pause.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+    pause.querySelector('path').setAttribute('d', paused ? 'M4 2L13 8 4 14Z' : 'M5 3v10M11 3v10');
+    restartClock();
+  });
+  reduced.addEventListener('change', restartClock);
+  navigator.connection?.addEventListener('change', restartClock);
+  document.addEventListener('visibilitychange', restartClock);
   form.addEventListener('focusin', (event) => {
     target = { name: -0.46, email: 0.25, company: -0.1, challenge: 0.68 }[event.target.name] ?? 0;
     schedule();
@@ -215,7 +244,7 @@
     schedule();
   });
   form.addEventListener('inquiry-delivered', () => {
-    if (!visible || still()) return;
+    if (!visible || paused || still()) return;
     send = 0;
     schedule();
   });
