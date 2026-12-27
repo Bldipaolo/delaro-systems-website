@@ -1,3 +1,4 @@
+export const TERMS_VERSION = '2026-12-26';
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 5;
 const MAX_BODY_BYTES = 16 * 1024;
@@ -47,10 +48,11 @@ const rateLimited = (request) => {
   const client = forwarded.split(',')[0].trim() || request.headers.get('x-real-ip') || 'unknown';
   const now = Date.now();
 
-  if (submissions.size > MAX_TRACKED_CLIENTS) {
+  if (submissions.size >= MAX_TRACKED_CLIENTS) {
     for (const [key, timestamps] of submissions) {
       if (!timestamps.some((timestamp) => now - timestamp < WINDOW_MS)) submissions.delete(key);
     }
+    if (!submissions.has(client) && submissions.size >= MAX_TRACKED_CLIENTS) return true;
   }
 
   const recent = (submissions.get(client) || []).filter((timestamp) => now - timestamp < WINDOW_MS);
@@ -92,6 +94,13 @@ export async function POST(request) {
     return json({ ok: false, message: 'The request could not be read.' }, 400);
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return json({ ok: false, message: 'The request could not be read.' }, 400);
+  }
+  const privacy = body.topic === 'privacy';
+  if (privacy && ['name', 'company', 'termsVersion'].some(key => Object.hasOwn(body, key))) {
+    return json({ ok: false, message: 'Use just your email address and message for a privacy request.' }, 400);
+  }
   const name = cleanLine(body.name, 100);
   const email = cleanLine(body.email, 254).toLowerCase();
   const company = cleanLine(body.company, 160);
@@ -100,18 +109,28 @@ export async function POST(request) {
   const startedAt = Number(body.startedAt);
   const elapsed = Date.now() - startedAt;
 
-  if (website || !Number.isFinite(startedAt) || elapsed < 2500 || elapsed > 2 * 60 * 60 * 1000) {
+  if (website) {
     return json({ ok: true, message: 'Thank you. Your inquiry has been received.' });
   }
 
+  if (!Number.isFinite(startedAt) || elapsed < 2500 || elapsed > 2 * 60 * 60 * 1000) {
+    return json({ ok: false, message: 'Check the form and try again. If this page has been open for over two hours, reload it first.' }, 422);
+  }
+
   const fields = {};
-  if (name.length < 2) fields.name = 'Enter your name.';
+  if (!privacy && body.termsVersion !== TERMS_VERSION) {
+    fields.termsVersion = body.termsVersion
+      ? 'The terms have changed. Reload this page and review the latest version.'
+      : 'Agree to the Terms of Service before sending an inquiry.';
+  }
+  if (!privacy && name.length < 2) fields.name = 'Enter your name.';
   else if (typeof body.name === 'string' && body.name.length > 100) fields.name = 'Keep your name under 100 characters.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = 'Enter a valid work email.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = 'Enter a valid email address.';
   else if (typeof body.email === 'string' && body.email.length > 254) fields.email = 'Keep your email under 254 characters.';
-  if (company.length < 2) fields.company = 'Enter your company name.';
+  if (!privacy && company.length < 2) fields.company = 'Enter your company name.';
   else if (typeof body.company === 'string' && body.company.length > 160) fields.company = 'Keep your company name under 160 characters.';
-  if (challenge.length < 30) fields.challenge = 'Describe the operational challenge in at least 30 characters.';
+  if (privacy && !challenge) fields.challenge = 'Enter your request.';
+  else if (!privacy && challenge.length < 30) fields.challenge = 'Describe the operational challenge in at least 30 characters.';
   else if (typeof body.challenge === 'string' && body.challenge.length > 3000) fields.challenge = 'Keep the description under 3,000 characters.';
 
   if (Object.keys(fields).length) {
@@ -127,7 +146,7 @@ export async function POST(request) {
     return json({
       ok: false,
       code: 'CONTACT_NOT_CONFIGURED',
-      message: 'The inquiry service is not configured yet. Please try again later.',
+      message: 'The contact service is not configured yet. Please try again later.',
     }, 503);
   }
 
@@ -136,6 +155,19 @@ export async function POST(request) {
     email: escapeHtml(email),
     company: escapeHtml(company),
     challenge: escapeHtml(challenge).replace(/\n/g, '<br>'),
+  };
+
+  // Record the displayed version and server receipt time with the inquiry.
+  // Privacy requests are handled independently of contractual assent.
+  const receipt = `Website terms accepted · version ${TERMS_VERSION} · received ${new Date().toISOString()}`;
+  const content = privacy ? {
+    subject: 'Privacy request — Delaro Systems',
+    text: `Privacy request\n\nEmail: ${email}\n\n${challenge}`,
+    html: `<h1>Privacy request</h1><p>Email: ${safe.email}</p><p>${safe.challenge}</p>`,
+  } : {
+    subject: `Operational inquiry — ${company}`,
+    text: `New Delaro Systems inquiry\n\nName: ${name}\nWork email: ${email}\nCompany: ${company}\n\nOperational challenge:\n${challenge}\n\n${receipt}`,
+    html: `<h1>New Delaro Systems inquiry</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Work email:</strong> ${safe.email}</p><p><strong>Company:</strong> ${safe.company}</p><p><strong>Operational challenge:</strong><br>${safe.challenge}</p><p>${receipt}</p>`,
   };
 
   let response;
@@ -150,23 +182,21 @@ export async function POST(request) {
         from,
         to: [to],
         reply_to: email,
-        subject: `Operational inquiry — ${company}`,
-        html: `<h1>New Delaro Systems inquiry</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Work email:</strong> ${safe.email}</p><p><strong>Company:</strong> ${safe.company}</p><p><strong>Operational challenge:</strong><br>${safe.challenge}</p>`,
-        text: `New Delaro Systems inquiry\n\nName: ${name}\nWork email: ${email}\nCompany: ${company}\n\nOperational challenge:\n${challenge}`,
+        ...content,
       }),
     });
   } catch {
     console.error('Contact delivery failed because the provider could not be reached.');
-    return json({ ok: false, message: 'Your inquiry could not be delivered. Please try again.' }, 502);
+    return json({ ok: false, message: 'Your message could not be delivered. Please try again.' }, 502);
   }
 
   if (!response.ok) {
     const providerRequestId = response.headers.get('x-request-id') || 'unavailable';
     console.error('Contact delivery failed.', response.status, `provider request ${providerRequestId}`);
-    return json({ ok: false, message: 'Your inquiry could not be delivered. Please try again.' }, 502);
+    return json({ ok: false, message: 'Your message could not be delivered. Please try again.' }, 502);
   }
 
-  return json({ ok: true, message: 'Thank you. Your inquiry has been delivered.' }, 201);
+  return json({ ok: true, message: 'Thank you. Your message has been submitted for delivery.' }, 201);
 }
 
 export function GET() {

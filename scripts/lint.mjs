@@ -1,8 +1,9 @@
+import { TERMS_VERSION } from '../api/contact.js';
 import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const routes = ['index.html', 'approach/index.html', 'capabilities/index.html', 'company/index.html', 'contact/index.html'];
+const routes = ['index.html', 'approach/index.html', 'capabilities/index.html', 'company/index.html', 'contact/index.html', 'terms/index.html', 'privacy/index.html'];
 const failures = [];
 const titles = new Map();
 const descriptions = new Map();
@@ -46,7 +47,20 @@ for (const route of routes) {
   if (!/<link rel="icon"/.test(html)) failures.push(`${route}: missing favicon`);
   if (!/<main[^>]+id="main"/.test(html)) failures.push(`${route}: missing main landmark`);
   if (!/class="skip-link"/.test(html)) failures.push(`${route}: missing skip link`);
-  if (/href="\/(privacy|terms)\/?"/.test(html)) failures.push(`${route}: unapproved legal link`);
+  const footer = html.split('<footer')[1] ?? '';
+  for (const link of ['/privacy', '/terms']) {
+    if (!footer.includes(`href="${link}"`)) failures.push(`${route}: missing footer link to ${link}`);
+  }
+  if (route === 'terms/index.html' && !html.includes(`datetime="${TERMS_VERSION}"`))
+    failures.push('Terms page and endpoint versions differ');
+  if (route === 'contact/index.html') {
+    const form = html.match(/<form[^>]+data-contact-form[\s\S]*?<\/form>/)?.[0] ?? '';
+    const checkbox = form.match(/<input[^>]*name="termsVersion"[^>]*>/)?.[0] ?? '';
+    if (!checkbox.includes(`value="${TERMS_VERSION}"`) || !checkbox.includes('required') ||
+        !checkbox.includes('type="checkbox"') || checkbox.includes('checked')) failures.push('Invalid terms acceptance');
+    if (!form.includes('href="/terms"') || !form.includes('href="/privacy#collection"'))
+      failures.push('The inquiry form needs both notices');
+  }
 
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.trim();
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]?.trim();

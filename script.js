@@ -256,10 +256,34 @@ if (contactForm) {
 
   const message = contactForm.elements.namedItem('challenge');
   const help = document.getElementById('challenge-help');
+  const privacy = new URLSearchParams(location.search).get('topic') === 'privacy';
+  if (privacy) {
+    // Do not ask people exercising privacy rights to accept business terms or
+    // send an employer's details. Disabled controls are excluded from FormData.
+    contactForm.querySelectorAll('[data-business]').forEach((group) => {
+      group.hidden = true;
+      group.querySelectorAll('input').forEach((field) => { field.disabled = true; });
+    });
+    document.title = 'Privacy request — Delaro Systems';
+    document.querySelector('.invitation h1').textContent = 'Your privacy.';
+    document.querySelector('.invitation p').textContent =
+      'Ask about your information, request a correction or deletion, or tell us to stop following up.';
+    document.getElementById('contact-title').textContent = 'Privacy request';
+    document.getElementById('collection-notice').firstChild.textContent =
+      'We use your email and message to review and respond to your request. Read our ';
+    contactForm.querySelector('label[for="email"]').textContent = 'Email';
+    contactForm.querySelector('label[for="challenge"]').textContent = 'How can we help?';
+    document.getElementById('message-safety').textContent =
+      'Please leave out passwords, identity documents and other sensitive details.';
+    message.placeholder = 'For example, please delete my previous inquiry.';
+    message.minLength = 1;
+    submitLabel.textContent = 'Send request';
+  }
+  const buttonText = submitLabel.textContent;
   function updateCount() {
     const length = message.value.trim().length;
     const left = message.minLength - length;
-    if (!length) help.textContent = message.minLength + ' characters minimum';
+    if (!length) help.textContent = privacy ? '3,000 characters maximum' : message.minLength + ' characters minimum';
     else if (left > 0) help.textContent = left + (left === 1 ? ' more character' : ' more characters');
     else help.textContent = message.value.length + ' / ' + message.maxLength;
   }
@@ -307,13 +331,15 @@ if (contactForm) {
     clearErrors();
 
     const fields = {};
-    for (const name of ['name', 'email', 'company', 'challenge']) {
+    for (const name of privacy ? ['email', 'challenge'] : ['name', 'email', 'company', 'challenge']) {
       const field = contactForm.elements.namedItem(name);
       if (!field.checkValidity())
-        fields[name] = field.validity.typeMismatch ? 'Enter a valid work email.' : 'Complete this field.';
+        fields[name] = field.validity.typeMismatch ? 'Enter a valid email address.' : 'Complete this field.';
     }
-    if (contactForm.elements.namedItem('challenge').value.trim().length < 30)
-      fields.challenge = 'Describe the operational challenge in at least 30 characters.';
+    if (message.value.trim().length < message.minLength)
+      fields.challenge = privacy ? 'Enter your request.' : 'Describe the operational challenge in at least 30 characters.';
+    if (!privacy && !contactForm.elements.namedItem('termsVersion').checked)
+      fields.termsVersion = 'Agree to the Terms of Service before sending an inquiry.';
 
     if (Object.keys(fields).length) {
       showErrors(fields);
@@ -325,9 +351,10 @@ if (contactForm) {
     submit.disabled = true;
     contactForm.setAttribute('aria-busy', 'true');
     submitLabel.textContent = 'Sending…';
-    status.textContent = 'Sending your inquiry…';
+    status.textContent = 'Sending…';
 
     const payload = Object.fromEntries(new FormData(contactForm).entries());
+    if (privacy) payload.topic = 'privacy';
 
     try {
       const response = await fetch(contactForm.action, {
@@ -354,7 +381,7 @@ if (contactForm) {
     } finally {
       submit.disabled = false;
       contactForm.removeAttribute('aria-busy');
-      submitLabel.textContent = 'Send inquiry';
+      submitLabel.textContent = buttonText;
     }
   });
 }

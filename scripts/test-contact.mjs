@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { GET, POST } from '../api/contact.js';
+import { GET, POST, TERMS_VERSION } from '../api/contact.js';
 
 const submit = (body, ip, origin = 'http://localhost:4173') => POST(new Request('http://localhost:4173/api/contact', {
   method: 'POST',
@@ -22,6 +22,7 @@ const rawSubmit = ({ body, ip, contentType = 'application/json', origin = 'http:
 }));
 
 const valid = {
+  termsVersion: TERMS_VERSION,
   name: 'Alex Morgan',
   email: 'alex@example.com',
   company: 'Example Company',
@@ -40,6 +41,14 @@ assert.equal((await submit({ ...valid, challenge: 'x'.repeat(17000) }, 'test-siz
 assert.equal((await submit({ ...valid, website: 'spam.example' }, 'test-honeypot')).status, 200, 'honeypot submissions should be silently accepted');
 assert.equal((await submit(valid, 'test-config')).status, 503, 'missing delivery credentials should be explicit');
 
+for (const termsVersion of [undefined, false, true, '2020-01-01', [TERMS_VERSION]]) {
+  const denied = await submit({ ...valid, termsVersion }, 'test-terms');
+  assert.equal(denied.status, 422);
+  assert.ok((await denied.json()).fields.termsVersion);
+}
+assert.equal((await submit({ ...valid, topic: 'privacy' }, 'mixed')).status, 400);
+assert.equal((await submit(null, 'invalid-body')).status, 400);
+assert.equal((await submit({ ...valid, startedAt: Date.now() }, 'fast')).status, 422);
 const originalFetch = globalThis.fetch;
 process.env.RESEND_API_KEY = 'test-key';
 process.env.CONTACT_TO_EMAIL = 'inquiries@example.com';
@@ -55,6 +64,22 @@ assert.equal(delivered.status, 201, 'configured inquiries should be delivered');
 assert.equal(deliveryRequest.url, 'https://api.resend.com/emails', 'delivery should use the Resend email endpoint');
 assert.match(deliveryRequest.options.headers.Authorization, /^Bearer /, 'delivery should authenticate server-side');
 assert.equal(JSON.parse(deliveryRequest.options.body).reply_to, valid.email, 'replies should go to the inquirer');
+
+const inquiry = JSON.parse(deliveryRequest.options.body);
+for (const part of [inquiry.html, inquiry.text]) {
+  assert.ok(part.includes('Website terms accepted · version ' + TERMS_VERSION));
+  assert.match(part, /received \d{4}-\d{2}-\d{2}T/);
+  assert.doesNotMatch(part, /test-delivery/);
+}
+const privacy = { email: valid.email, challenge: 'Delete <b>my inquiry</b>', topic: 'privacy', startedAt: valid.startedAt };
+assert.equal((await submit(privacy, 'test-privacy')).status, 201);
+const request = JSON.parse(deliveryRequest.options.body);
+assert.match(request.subject, /Privacy request/);
+assert.doesNotMatch(request.text + request.html, /terms accepted|Company:/);
+assert.doesNotMatch(request.html, /<b>/);
+assert.ok(request.text.includes(privacy.challenge));
+assert.equal((await submit({ ...privacy, challenge: ' ' }, 'empty')).status, 422);
+assert.equal((await submit({ ...privacy, email: '' }, 'empty')).status, 422);
 
 await submit({ ...valid, challenge: 'A handoff includes <script>alert(1)</script> and creates repeated operational delay.' }, 'test-escaping');
 assert.doesNotMatch(JSON.parse(deliveryRequest.options.body).html, /<script>/, 'HTML delivery should escape submitted markup');

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
-const entries = ['index.html', 'styles.css', 'script.js', 'assets', 'approach', 'capabilities', 'company', 'contact'];
+const entries = ['index.html', 'styles.css', 'script.js', 'assets', 'approach', 'capabilities', 'company', 'contact', 'terms', 'privacy'];
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });

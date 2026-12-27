@@ -1,0 +1,101 @@
+.policy main {
+  max-width: 1280px;
+  padding-block: calc(var(--nav) + clamp(50px, 7vw, 112px)) clamp(72px, 9vw, 144px);
+}
+.policy-heading {
+  padding-bottom: clamp(38px, 5vw, 80px);
+}
+.policy-heading p:first-child,
+.policy-layout nav strong {
+  color: var(--mist);
+  font-size: 13px;
+  letter-spacing: .03em;
+  font-weight: 500;
+}
+.policy-heading span {
+  padding-inline: .5em;
+}
+.policy-heading h1 {
+  margin: 20px 0 22px;
+  font-size: clamp(40px, 6vw, 92px);
+}
+.policy-heading p:last-child {
+  max-width: 58ch;
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -.018em;
+}
+.policy-layout {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 2.25fr);
+  gap: clamp(36px, 7vw, 108px);
+  align-items: start;
+  padding-top: clamp(32px, 4vw, 64px);
+}
+.policy-layout nav {
+  display: grid;
+  font-size: 15px;
+  color: var(--dim);
+}
+.policy-layout nav strong {
+  margin-bottom: 14px;
+}
+.policy-layout nav a {
+  padding-block: 9px;
+}
+.policy-layout nav a:hover,
+.policy-layout nav a:focus-visible,
+.policy-copy section:target h2 {
+  color: var(--sea);
+}
+.policy-copy section {
+  scroll-margin-top: calc(var(--nav) + 32px);
+}
+.policy-copy section + section,
+.policy-related {
+  margin-top: clamp(32px, 4vw, 60px);
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(32px, 4vw, 60px);
+}
+.policy-copy h2 {
+  font-size: clamp(26px, 2.65vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -.032em;
+}
+.policy-copy p {
+  margin-top: 1em;
+  max-width: 70ch;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.75;
+}
+.policy-copy strong {
+  font-weight: 550;
+  color: var(--ink);
+}
+.policy-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+@media (min-width: 821px) and (min-height: 660px) {
+  .policy-layout nav {
+    position: sticky;
+    top: calc(var(--nav) + 28px);
+  }
+}
+@media (max-width: 820px) {
+  .policy-layout {
+    grid-template-columns: 1fr;
+  }
+  .policy-layout nav {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 26px;
+  }
+}
+@media print {
+  .policy header, .policy footer, .policy nav, .policy-related { display: none; }
+  .policy main { padding: 0; width: 100%; }
+  .policy-layout { display: block; }
+  .policy, .policy main * { background: white; color: black; }
+  .policy h2 { break-after: avoid; }
+}

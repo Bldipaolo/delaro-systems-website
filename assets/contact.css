@@ -254,3 +254,37 @@
     outline-offset: 2px;
   }
 }
+
+.inquiry-form [hidden] { display: none; }
+.inquiry-form .form-note {
+  max-width: 54ch;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.terms-check input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: var(--sea);
+  margin: 2px 0 0;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--nav) + 28px);
+}
+.terms-check label { cursor: pointer; }
+.terms-check input[aria-invalid] { outline: 1px solid #ffaea1; }
+.inquiry-form .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

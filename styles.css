@@ -998,3 +998,32 @@ footer {
     display: none;
   }
 }
+
+.legal {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.legal nav a {
+  display: inline-block;
+  padding-block: 7px;
+  font-size: 14px;
+}
+.legal nav a:is(:hover, [aria-current]),
+.policy-copy a,
+.inquiry-form a {
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.policy-copy a:hover,
+.inquiry-form a:hover {
+  color: var(--ink);
+}
+@media (max-width: 680px) {
+  .legal nav { order: -1; width: 100%; }
+}

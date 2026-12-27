@@ -19,6 +19,9 @@ Then open `http://localhost:4173`.
 - `/capabilities` — six capabilities with keyboard navigation and shareable links
 - `/company` — why Delaro started, human oversight and responsible AI at work
 - `/contact` — operational inquiry form
+- `/terms` — public website Terms of Service
+- `/privacy` — Privacy Notice and link to the privacy request form
+- `/contact?topic=privacy` — privacy requests with email and message only
 
 ## Checks
 
@@ -54,7 +57,7 @@ The in-function throttle is defense in depth; serverless instances do not share 
 - Public pages are intentionally framework-free; there is no runtime client dependency.
 - Navigation, the mobile menu, active-section state, reduced motion, reduced transparency, and increased contrast preferences are supported.
 - Client login links to the existing Delaro portal. The public site has no access to client data.
-- No privacy or terms routes are published because approved legal content was not supplied.
+- See [Website legal review](LEGAL-REVIEW.md) for the scope, sources, launch checks and version change process. The static preview has no email delivery.
 
 ## Public guides
 
