@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
-import { GET, POST, TERMS_VERSION } from '../api/contact.js';
+import { GET, POST, TERMS_VERSION, contactEnabled } from '../api/contact.js';
 
+// Never send during tests, even on a machine with a configured sender.
+const originalFetch = globalThis.fetch;
+globalThis.fetch = async () => { throw new Error('Unexpected network request'); };
+delete process.env.CONTACT_ENABLED;
+delete process.env.RESEND_API_KEY;
 const submit = (body, ip, origin = 'http://localhost:4173') => POST(new Request('http://localhost:4173/api/contact', {
   method: 'POST',
   headers: {
@@ -49,10 +54,17 @@ for (const termsVersion of [undefined, false, true, '2020-01-01', [TERMS_VERSION
 assert.equal((await submit({ ...valid, topic: 'privacy' }, 'mixed')).status, 400);
 assert.equal((await submit(null, 'invalid-body')).status, 400);
 assert.equal((await submit({ ...valid, startedAt: Date.now() }, 'fast')).status, 422);
-const originalFetch = globalThis.fetch;
 process.env.RESEND_API_KEY = 'test-key';
 process.env.CONTACT_TO_EMAIL = 'inquiries@example.com';
 process.env.CONTACT_FROM_EMAIL = 'Delaro Systems <website@example.com>';
+assert.equal(contactEnabled(), false);
+assert.equal((await submit(valid, 'disabled')).status, 503);
+process.env.CONTACT_ENABLED = 'true';
+assert.equal(contactEnabled(), true);
+const foreign = new Request('https://example.org/api/contact', {method: 'POST', headers: {Origin: 'http://localhost:4173'}});
+assert.equal((await POST(foreign)).status, 403);
+globalThis.fetch = async () => Response.json({ id: ' ' });
+assert.equal((await submit(valid, 'no-receipt')).status, 502);
 let deliveryRequest;
 globalThis.fetch = async (url, options) => {
   deliveryRequest = { url, options };

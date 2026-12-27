@@ -46,7 +46,9 @@ Copy `.env.example` into the deployment environment and configure:
 - `CONTACT_FROM_EMAIL` — must use a sender domain verified with Resend
 - `CONTACT_ALLOWED_ORIGINS` — comma-separated production origins
 
-Without these values, the endpoint intentionally returns `503 CONTACT_NOT_CONFIGURED` and the form does not claim success.
+- `CONTACT_ENABLED` defaults to false. Set it to true in the intended environment only after confirming the recipient and handling practices, then rebuild.
+
+With delivery disabled or missing sender settings, the built contact page points clients to the portal and contains no fields. Valid submissions to the function return `503 CONTACT_NOT_CONFIGURED`. The source HTML served by a simple local file server remains a design preview. Test both modes with authorized addresses and check the inbox. A provider message ID only confirms submission.
 
 ### Production abuse protection
 

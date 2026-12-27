@@ -27,6 +27,12 @@ const escapeHtml = (value) => value.replace(/[&<>'"]/g, (character) => ({
   '"': '&quot;',
 })[character]);
 
+export function contactEnabled() {
+  return process.env.CONTACT_ENABLED === 'true'
+    && ['RESEND_API_KEY', 'CONTACT_TO_EMAIL', 'CONTACT_FROM_EMAIL']
+      .every(key => Boolean(process.env[key]?.trim()));
+}
+
 const allowedOrigin = (request) => {
   const origin = request.headers.get('origin');
   if (!origin) return true;
@@ -37,7 +43,7 @@ const allowedOrigin = (request) => {
     .map((value) => value.trim())
     .filter(Boolean);
   const deployment = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
-  const allowed = new Set([...configured, requestOrigin, deployment, 'http://localhost:4173', 'http://127.0.0.1:4173']);
+  const allowed = new Set([...configured, requestOrigin, deployment]);
   return allowed.has(origin);
 };
 
@@ -74,7 +80,7 @@ export async function POST(request) {
   }
 
   const contentType = request.headers.get('content-type') || '';
-  if (!contentType.includes('application/json')) {
+  if (contentType.split(';')[0].trim().toLowerCase() !== 'application/json') {
     return json({ ok: false, message: 'The request format was not accepted.' }, 415);
   }
 
@@ -141,8 +147,7 @@ export async function POST(request) {
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !to || !from) {
-    console.error('Contact delivery is not configured: RESEND_API_KEY, CONTACT_TO_EMAIL, and CONTACT_FROM_EMAIL are required.');
+  if (!contactEnabled()) {
     return json({
       ok: false,
       code: 'CONTACT_NOT_CONFIGURED',
@@ -174,6 +179,8 @@ export async function POST(request) {
   try {
     response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
@@ -190,9 +197,9 @@ export async function POST(request) {
     return json({ ok: false, message: 'Your message could not be delivered. Please try again.' }, 502);
   }
 
-  if (!response.ok) {
-    const providerRequestId = response.headers.get('x-request-id') || 'unavailable';
-    console.error('Contact delivery failed.', response.status, `provider request ${providerRequestId}`);
+  const accepted = response.ok && await response.json().catch(() => null);
+  if (typeof accepted?.id !== 'string' || !accepted.id.trim()) {
+    console.error('Contact delivery was not confirmed.', response.status);
     return json({ ok: false, message: 'Your message could not be delivered. Please try again.' }, 502);
   }
 

@@ -220,15 +220,15 @@
   reduced.addEventListener('change', restartClock);
   navigator.connection?.addEventListener('change', restartClock);
   document.addEventListener('visibilitychange', restartClock);
-  form.addEventListener('focusin', (event) => {
+  form?.addEventListener('focusin', (event) => {
     target = { name: -0.46, email: 0.25, company: -0.1, challenge: 0.68 }[event.target.name] ?? 0;
     schedule();
   });
-  form.addEventListener('focusout', () => {
+  form?.addEventListener('focusout', () => {
     target = 0;
     schedule();
   });
-  form.addEventListener('inquiry-delivered', () => {
+  form?.addEventListener('inquiry-delivered', () => {
     if (!visible || still()) return;
     send = 0;
     schedule();

@@ -4,6 +4,8 @@
 outputs/
 dist/
 .env
-.env.local
+.env.*
+!.env.example
+node_modules/
 .archify/
 .vercel/
