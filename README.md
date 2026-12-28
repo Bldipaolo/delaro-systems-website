@@ -4,10 +4,11 @@ This is the public Delaro Systems website. It uses the approved Delaro brand sys
 
 ## Run locally
 
-Serve the directory with any static server, for example:
+Build first so the navigation and inquiry form reflect the configured delivery state.
 
 ```sh
-python3 -m http.server 4173
+npm run build
+python3 -m http.server 4173 -d dist
 ```
 
 Then open `http://localhost:4173`.
@@ -18,7 +19,8 @@ Then open `http://localhost:4173`.
 - `/approach` — four stages of an engagement with scroll-linked navigation
 - `/capabilities` — six capabilities with keyboard navigation and shareable links
 - `/company` — why Delaro started, human oversight and responsible AI at work
-- `/contact` — operational inquiry form
+- `/onboarding` — public first-call guide, local question download and a link to the protected portal at `https://delaro-systems-platform.vercel.app/onboarding`. No answers or client identifiers are sent.
+- `/contact` — operational inquiry form when enabled. While delivery is disabled, the site directs visitors to onboarding and clients to sign-in.
 - `/terms` — public website Terms of Service
 - `/privacy` — Privacy Notice and link to the privacy request form
 - `/contact?topic=privacy` — privacy requests with email and message only

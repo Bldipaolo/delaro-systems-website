@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare for your first conversation with Delaro or open your private client workspace.">
+  <meta name="theme-color" content="#0b131b">
+  <meta property="og:title" content="Client onboarding — Delaro Systems">
+  <meta property="og:description" content="Prepare for your first conversation with Delaro or open your private client workspace.">
+  <meta property="og:type" content="website">
+  <title>Client onboarding — Delaro Systems</title>
+  <link rel="icon" href="/assets/brand/delaro-mark.png">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/onboarding.css">
+  <script src="/script.js" defer></script>
+  <script src="/assets/onboarding.js" defer></script>
+</head>
+<body class="onboarding" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="logo-filter" width="0" height="0" aria-hidden="true"><defs>
+  <filter id="mark-ink" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 1.55 0 0 -.36"/>
+  </filter>
+</defs></svg>
+<header>
+ <div class="wrap bar">
+  <a href="/" class="brand" aria-label="Delaro Systems home"><img src="/assets/brand/delaro-mark.png" alt="" width="1254" height="1254"><span>Delaro<small>Systems</small></span></a>
+  <nav id="menu" aria-label="Main"><a href="/approach">Approach</a>
+<a href="/capabilities">Capabilities</a>
+<a href="/company">Company</a>
+<a href="/onboarding" aria-current="page">Client onboarding</a>
+    <div class="mobile-extra"><a class="login" href="https://delaro-systems-platform.vercel.app/login">Client login <svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/contact" class="button">Get in touch<svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </nav>
+  <div class="actions"><a class="login" href="https://delaro-systems-platform.vercel.app/login">Client login <svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/contact" class="button">Get in touch <svg class="arrow " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  <button type="button" class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><i></i><i></i></button>
+ </div>
+</header>
+<main id="main" class="wrap welcome">
+  <div class="welcome-intro">
+    <div>
+      <p class="welcome-label">Client onboarding</p>
+      <h1>Start with one<br>everyday task.</h1>
+      <p>What takes longer than it should? Tell us how your team handles it today. We’ll work out what could be easier and what should stay in your hands.</p>
+      <a class="button" href="#prepare">Prepare for our first call <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside aria-labelledby="invited">
+      <h2 id="invited">Already invited?</h2>
+      <p>Open the link in your invitation email first and set your password. Then sign in with the same email address.</p>
+      <a class="welcome-link" href="https://delaro-systems-platform.vercel.app/onboarding">Open my onboarding <span aria-hidden="true">↗</span></a>
+      <p class="welcome-note">Missing an invitation? Ask your contact at Delaro or your team’s administrator to check your email address.</p>
+    </aside>
+  </div>
+  <section id="prepare" aria-labelledby="prepare-title">
+    <div>
+      <h2 id="prepare-title">What should I bring?</h2>
+      <p>One example is enough. Pick a task below for a few questions to think about. A rough estimate is fine.</p>
+      <label for="task">What slows your team down?</label>
+      <select id="task">
+        <option value="other">A task we repeat often</option>
+        <option value="email">Replying to emails</option>
+        <option value="entry">Copying information between tools</option>
+        <option value="follow">Following up with people</option>
+      </select>
+    </div>
+    <div class="call-guide">
+      <h3>For our first conversation</h3>
+      <ol aria-live="polite" aria-atomic="true">
+        <li>What starts the task, and who handles it?</li>
+        <li>How often do you do it, and how long does it take?</li>
+        <li>Which part needs someone’s judgment?</li>
+      </ol>
+      <button class="welcome-link" type="button" hidden>Download my questions <span aria-hidden="true">↓</span></button>
+      <p class="welcome-note">Your choice stays on this page. Please leave out customer details and passwords when we talk.</p>
+    </div>
+  </section>
+  <section class="welcome-steps" aria-labelledby="next-heading">
+    <h2 id="next-heading">What happens next?</h2>
+    <ol>
+      <li><h3>Walk us through it</h3><p>We’ll listen to the people who do the work and find where they lose time.</p></li>
+      <li><h3>Choose a change</h3><p>We’ll explain the options and cost. You decide what goes ahead and who stays involved.</p></li>
+      <li><h3>See what changed</h3><p>We’ll test it together. Once you’re invited, you can follow the work and check results in your private workspace.</p></li>
+    </ol>
+  </section>
+</main>
+<footer>
+ <div class="wrap">
+
+ <div class="end"><a href="/" class="brand" aria-label="Delaro Systems home"><img src="/assets/brand/delaro-mark.png" alt="" width="1254" height="1254"><span>Delaro<small>Systems</small></span></a><nav aria-label="Footer"><a href="/approach">Approach</a>
+<a href="/capabilities">Capabilities</a>
+<a href="/company">Company</a>
+<a href="/onboarding" aria-current="page">Client onboarding</a><a href="/contact">Contact</a></nav><a href="#top">Back to top <svg class="arrow up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+ <div class="legal"><span>© 2026 Delaro Systems</span>
+   <nav aria-label="Legal"><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Notice</a></nav>
+   <a class="login" href="https://delaro-systems-platform.vercel.app/login">Client login <svg class="arrow ne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+ </div>
+</footer>
+</body>
+</html>
