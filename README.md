@@ -19,7 +19,7 @@ Then open `http://localhost:4173`.
 - `/approach` — four stages of an engagement with scroll-linked navigation
 - `/capabilities` — six capabilities with keyboard navigation and shareable links
 - `/company` — why Delaro started, human oversight and responsible AI at work
-- `/onboarding` — public first-call guide, local question download and a link to the protected portal at `https://delaro-systems-platform.vercel.app/onboarding`. No answers or client identifiers are sent.
+- `/onboarding` — public first-call guide, local question download and a link to the protected portal at `https://delaro-systems-platform.vercel.app/overview`. No answers or client identifiers are sent.
 - `/contact` — operational inquiry form when enabled. While delivery is disabled, the site directs visitors to onboarding and clients to sign-in.
 - `/terms` — public website Terms of Service
 - `/privacy` — Privacy Notice and link to the privacy request form

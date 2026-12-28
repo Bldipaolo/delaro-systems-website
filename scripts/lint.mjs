@@ -48,7 +48,7 @@ for (const route of routes) {
   if (!/<main[^>]+id="main"/.test(html)) failures.push(`${route}: missing main landmark`);
   if (!/class="skip-link"/.test(html)) failures.push(`${route}: missing skip link`);
   if (!html.split('</header>')[0].includes('href="/onboarding"')) failures.push(route + ' needs onboarding in navigation');
-  if (route === 'onboarding/index.html' && (!html.includes('href="https://delaro-systems-platform.vercel.app/onboarding"') || html.includes('<form')))
+  if (route === 'onboarding/index.html' && (!html.includes('href="https://delaro-systems-platform.vercel.app/overview"') || html.includes('<form')))
     failures.push('Onboarding must link to the private portal and avoid collecting information');
   const footer = html.split('<footer')[1] ?? '';
   for (const link of ['/privacy', '/terms', '/onboarding']) {
