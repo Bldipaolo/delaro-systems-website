@@ -3,7 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const routes = ['index.html', 'onboarding/index.html', 'approach/index.html', 'capabilities/index.html', 'company/index.html', 'contact/index.html', 'terms/index.html', 'privacy/index.html'];
+const routes = ['index.html', 'platform/index.html', 'onboarding/index.html', 'approach/index.html', 'capabilities/index.html', 'company/index.html', 'contact/index.html', 'terms/index.html', 'privacy/index.html'];
 const failures = [];
 const titles = new Map();
 const descriptions = new Map();
@@ -50,8 +50,9 @@ for (const route of routes) {
   if (!html.split('</header>')[0].includes('href="/onboarding"')) failures.push(route + ' needs onboarding in navigation');
   if (route === 'onboarding/index.html' && (!html.includes('href="https://delaro-systems-platform.vercel.app/overview"') || html.includes('<form')))
     failures.push('Onboarding must link to the private portal and avoid collecting information');
+  if (!html.split('</header>')[0].includes('href="/platform"')) failures.push(route + ' needs platform in navigation');
   const footer = html.split('<footer')[1] ?? '';
-  for (const link of ['/privacy', '/terms', '/onboarding']) {
+  for (const link of ['/privacy', '/terms', '/onboarding', '/platform']) {
     if (!footer.includes(`href="${link}"`)) failures.push(`${route}: missing footer link to ${link}`);
   }
   if (route === 'terms/index.html' && !html.includes(`datetime="${TERMS_VERSION}"`))

@@ -18,6 +18,7 @@ Then open `http://localhost:4173`.
 - `/` — homepage
 - `/approach` — four stages of an engagement with scroll-linked navigation
 - `/capabilities` — six capabilities with keyboard navigation and shareable links
+- `/platform` — interactive, illustrative client workspace. Overview, Workflows and Impact share a seven-day or thirty-day window. Activity explains an invoice issue, and Report prints the full example month.
 - `/company` — why Delaro started, human oversight and responsible AI at work
 - `/onboarding` — public first-call guide, local question download and a link to the protected portal at `https://delaro-systems-platform.vercel.app/overview`. No answers or client identifiers are sent.
 - `/contact` — operational inquiry form when enabled. While delivery is disabled, the site directs visitors to onboarding and clients to sign-in.
@@ -31,7 +32,7 @@ Then open `http://localhost:4173`.
 npm run check
 ```
 
-This runs link/structure linting, JavaScript syntax checks, mocked contact endpoint tests, and a static production build into `dist/`.
+This runs link/structure linting, JavaScript syntax checks, mocked contact endpoint tests, preview calculations and isolation checks, and a static production build into `dist/`.
 
 ## Contact page
 

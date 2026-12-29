@@ -1027,3 +1027,17 @@ footer {
 @media (max-width: 680px) {
   .legal nav { order: -1; width: 100%; }
 }
+
+/* Keep the expanded navigation clear of the account actions. */
+@media (min-width: 851px) and (max-width: 1220px) {
+  .bar nav, .end nav { gap: clamp(14px, 1.8vw, 22px); }
+  .bar nav a, .end nav a:not(.brand) { font-size: 13px; white-space: nowrap; }
+  .actions { gap: 14px; }
+  .actions .button { gap: 8px; padding-inline: 13px; }
+}
+@media (max-width: 850px) {
+  .bar nav.open { max-height: calc(100dvh - var(--nav)); overflow-y: auto; }
+}
+@media (max-width: 1000px) {
+  .end nav { flex-wrap: wrap; }
+}
