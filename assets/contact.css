@@ -255,6 +255,10 @@
   }
 }
 
+section.inquiry-form .form-note {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
 .inquiry-form [hidden] { display: none; }
 .inquiry-form .form-note {
   max-width: 54ch;
